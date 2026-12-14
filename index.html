@@ -1,0 +1,564 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Modulhandbuch Geotechnik/Tunnelbau</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: Kopfband mit roter Leitkante wie auf dem HFT-Deckblatt; links Modulnavigation, rechts Studienverlauf, Übersichtstabelle und die Modulblätter */
+:root{
+  --bg:#F2F3F5; --surface:#FFFFFF; --soft:#EDEFF2; --ink:#16181D; --muted:#586070; --rule:#D8DCE2;
+  --accent:#D0021B;
+  --wi:#2A5A8C; --wi-bg:#E1ECF7; --so:#7C5200; --so-bg:#F7EACB; --both:#3F4756; --both-bg:#E6E9EE;
+  --f-head:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101216; --surface:#181B21; --soft:#20242C; --ink:#E9EBEF; --muted:#9BA2AF; --rule:#2B303A;
+    --accent:#FF5468;
+    --wi:#8DB8E8; --wi-bg:#1B2A3D; --so:#E8C070; --so-bg:#392F14; --both:#B7BDC9; --both-bg:#2A2F39;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101216; --surface:#181B21; --soft:#20242C; --ink:#E9EBEF; --muted:#9BA2AF; --rule:#2B303A;
+  --accent:#FF5468;
+  --wi:#8DB8E8; --wi-bg:#1B2A3D; --so:#E8C070; --so-bg:#392F14; --both:#B7BDC9; --both-bg:#2A2F39;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--f-body);-webkit-text-size-adjust:100%}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--surface);border-bottom:1px solid var(--rule);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);padding-bottom:2.5rem}
+.hero-in{max-width:1280px;margin:0 auto}
+.org{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0}
+.hero h1{margin:1.3rem 0 0;font:700 clamp(2.3rem,7vw,4rem)/1.02 var(--f-head);letter-spacing:-.02em;border-left:10px solid var(--accent);padding-left:20px;text-wrap:balance}
+.hero h1 span{display:block;font-weight:500;font-size:.46em;line-height:1.2;color:var(--muted);margin-top:.7rem;letter-spacing:0}
+.meta{margin:1.5rem 0 0;display:flex;flex-wrap:wrap;gap:6px 32px;color:var(--muted);font-size:14px}
+.meta b{color:var(--ink);font-weight:600}
+
+.wrap{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px;padding-top:40px;padding-bottom:80px}
+.main{min-width:0}
+@media (max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:13px}
+.side h2{font:600 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.side ul{list-style:none;margin:0 0 22px;padding:0}
+.side a{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-left:2px solid var(--rule);text-decoration:none;color:var(--muted)}
+.side a:hover,.side a.on{color:var(--ink);border-left-color:var(--accent)}
+.side a.on{font-weight:600}
+.side .cp{font-variant-numeric:tabular-nums}
+
+h2.sec{font:600 1.5rem/1.2 var(--f-head);margin:0 0 .3rem;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 1.2rem;max-width:70ch}
+section.blk{margin-bottom:56px;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
+
+.chip{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.02em;padding:2px 8px;border-radius:3px;white-space:nowrap}
+.chip.wi{color:var(--wi);background:var(--wi-bg)}
+.chip.so{color:var(--so);background:var(--so-bg)}
+.chip.both{color:var(--both);background:var(--both-bg)}
+.chip.plain{color:var(--muted);background:var(--soft)}
+
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.board{grid-template-columns:minmax(0,1fr)}}
+.sem{background:var(--surface);border:1px solid var(--rule);border-radius:4px;min-width:0}
+.sem header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 14px;border-bottom:2px solid var(--accent)}
+.sem h3{margin:0;font:600 1.05rem var(--f-head)}
+.sem .sum{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sem ul{list-style:none;margin:0;padding:0}
+.sem li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:10px 14px;text-decoration:none;border-bottom:1px solid var(--rule)}
+.sem li:last-child a{border-bottom:0}
+.sem li a:hover{background:var(--soft)}
+.sem .nm{font-weight:500}
+.sem .cp{font-variant-numeric:tabular-nums;font-weight:600}
+
+.tw{overflow-x:auto;background:var(--surface);border:1px solid var(--rule);border-radius:4px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+th{text-align:left;font:600 11.5px var(--f-body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--rule);background:var(--soft);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td a{text-decoration:none;font-weight:500}
+td a:hover{text-decoration:underline}
+tfoot td{font-weight:600;background:var(--soft)}
+
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.tools input{flex:1 1 260px;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--rule);border-radius:4px;background:var(--surface);color:var(--ink)}
+.tools button{font:600 13px var(--f-body);padding:10px 14px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:4px;cursor:pointer}
+.tools button:hover{border-color:var(--accent)}
+.count{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--rule);border-radius:4px}
+
+.module{background:var(--surface);border:1px solid var(--rule);border-radius:4px;margin-bottom:24px;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
+.mh{padding:22px 24px 20px;border-top:4px solid var(--accent);border-bottom:1px solid var(--rule)}
+.mh h3{font:600 1.5rem/1.2 var(--f-head);margin:0;text-wrap:balance;letter-spacing:-.01em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.resp{margin:12px 0 0;color:var(--muted);font-size:14px}
+.resp b{color:var(--ink);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:14px 16px;margin:18px 0 0}
+.facts dt{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.facts dd{margin:2px 0 0;font:600 1.3rem/1.2 var(--f-head);font-variant-numeric:tabular-nums}
+.facts dd small{font:500 12px var(--f-body);color:var(--muted)}
+.split{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin-top:18px}
+.split i{display:block;height:100%;background:var(--accent)}
+.splitlbl{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+
+.mb{padding:4px 24px 24px}
+.mb h4{font:600 12px var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 8px}
+.mb ul{margin:0;padding-left:1.2em}
+.mb li{margin:4px 0;max-width:72ch;overflow-wrap:anywhere}
+.mb li ul{margin-top:4px}
+.mb p{margin:0 0 .6em;max-width:72ch}
+.rows{display:grid;grid-template-columns:minmax(140px,230px) minmax(0,1fr);margin:0;border-top:1px solid var(--rule)}
+.rows dt,.rows dd{margin:0;padding:9px 0;border-bottom:1px solid var(--rule)}
+.rows dt{color:var(--muted);font-size:13px;padding-right:16px}
+.rows dd{overflow-wrap:anywhere}
+@media (max-width:560px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{border-bottom:0;padding-bottom:0}.mh{padding:18px 16px}.mb{padding:2px 16px 20px}}
+
+details.lv{border:1px solid var(--rule);border-radius:4px;margin-top:10px;background:var(--surface)}
+details.lv>summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center}
+details.lv>summary::-webkit-details-marker{display:none}
+details.lv[open]>summary{border-bottom:1px solid var(--rule);background:var(--soft)}
+.lv h5{margin:0;font:600 1.05rem/1.3 var(--f-head)}
+.lv-meta{color:var(--muted);font-size:13px}
+.lv-r{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chev{width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s;margin-top:-4px}
+details[open]>summary .chev{transform:rotate(-135deg);margin-top:4px}
+.lv-body{padding:4px 16px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 32px}
+.lv-body>div{min-width:0}
+.lead{color:var(--muted);font-size:13.5px;margin:12px 0 0}
+.litnote{font-size:13px;color:var(--muted);margin-top:6px}
+@media (max-width:560px){.lv-r .cps{display:none}details.lv>summary{padding:12px}.lv-body{padding:2px 12px 18px}}
+</style>
+
+<header class="hero gut">
+  <div class="hero-in">
+    <p class="org">Hochschule für Technik Stuttgart · Fakultät Bauingenieurwesen, Bauphysik und Wirtschaft</p>
+    <h1>Modulhandbuch<span>Masterstudiengang Geotechnik/Tunnelbau</span></h1>
+    <p class="meta">
+      <span>Abschluss <b>Master of Engineering</b></span>
+      <span id="hero-sum"></span>
+      <span>Schellingstraße 24, D-70174 Stuttgart</span>
+    </p>
+    <p class="meta"><span>Die Modulblätter sind zwischen 15.11.2019 (Tunnelbau 2) und 15.12.2024 zuletzt aktualisiert worden.</span></p>
+  </div>
+</header>
+
+<div class="wrap gut">
+  <nav class="side" aria-label="Module">
+    <h2>Seiten</h2>
+    <ul>
+      <li><a href="#verlauf">Studienverlauf</a></li>
+      <li><a href="#uebersicht">Übersicht</a></li>
+      <li><a href="#module">Modulblätter</a></li>
+    </ul>
+    <h2>Module</h2>
+    <ul id="nav"></ul>
+  </nav>
+
+  <main class="main">
+    <section class="blk" id="verlauf">
+      <h2 class="sec">Studienverlauf im Vollzeitstudium</h2>
+      <p class="sub">Die Module sind nach dem Vollzeit-Semester angeordnet, das in den Modulblättern angegeben ist. Das Teilzeitstudium verteilt dieselben Module auf mehr Semester (siehe Übersicht).</p>
+      <div class="board" id="board"></div>
+    </section>
+
+    <section class="blk" id="uebersicht">
+      <h2 class="sec">Alle Module im Überblick</h2>
+      <p class="sub">CP, Semesterwochenstunden (SWS), Angebot und Prüfungsleistung auf einen Blick. Ein Klick auf den Modulnamen springt zum Modulblatt.</p>
+      <div class="tw"><table id="tbl"></table></div>
+    </section>
+
+    <section class="blk" id="module">
+      <h2 class="sec">Modulblätter</h2>
+      <p class="sub">Jedes Modul zeigt Kennzahlen, Modulziele und Prüfungsregeln. Die einzelnen Lehrveranstaltungen mit Kompetenzen, Lehrinhalten und Literatur lassen sich aufklappen.</p>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Suchen: Modul, Dozent, Thema, Literatur …" aria-label="Module durchsuchen" autocomplete="off">
+        <button id="toggle" type="button">Alle Lehrveranstaltungen aufklappen</button>
+        <span class="count" id="count"></span>
+      </div>
+      <div id="mods"></div>
+      <p class="empty" id="empty" hidden>Kein Modul passt zu dieser Suche. Versuche einen kürzeren Begriff, zum Beispiel „Tunnel“ oder „Klausur“.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+/* ---------- gemeinsame Textbausteine ---------- */
+const TB_U=["können (unter Anleitung) selbständig arbeiten und können den eigenen Arbeitsprozess effektiv organisieren.","können eigene Wissenslücken erkennen und schließen, können relevante Literatur effizient recherchieren und können sich kritisch mit wissenschaftlichen Texten auseinandersetzen.","sind in der Lage, fachbezogen zu argumentieren und sich fachbezogen auszutauschen.","sind in der Lage, eigene Schlussfolgerungen auf aktuellem Stand von Forschung und Anwendung zu vermitteln und sich fachbezogen auf wissenschaftlichem Niveau auszutauschen."];
+const TB_M=["können sich selbständig Wissen und Können aneignen sowie selbständig forschungs- oder anwendungsorientierte Projekte durchführen.","können mit hoher Komplexität umgehen und Entscheidungen selbständig fällen.","können neues Wissen in größere Kontexte einordnen.","können wissenschaftliche Erkenntnisse selbständig und kritisch analysieren."];
+const GM_U=["sind in der Lage, selbstständig sowie im Team Lösungen auf vorgegebene Fragestellungen zu erarbeiten, zu dokumentieren und zu präsentieren.","können eigene Wissenslücken erkennen und schließen."];
+const GM_M=["können selbständig auf ihre berufliche Zukunft ausgerichtete Kenntnisse und Qualifikationen sicherstellen und weiterentwickeln."];
+const SM_U=["sind in der Lage, sich über alternative, theoretisch begründbare Problemlösungen auszutauschen.","können Anforderungen und Selbstverständnis der eigenen fachlichen und beruflichen Rolle reflektieren."];
+const SM_M=["sind in der Lage, auch in neuen Situationen ihr Wissen anzuwenden und Probleme im jeweiligen Fachgebiet zu lösen.","können mit hoher Komplexität umgehen und Entscheidungen selbstständig fällen."];
+const ST_M=["sind in der Lage, die erlernten Methoden auf praktische Aufgabenstellungen problemspezifisch anzuwenden.","sind in der Lage, angemessene Lösungswege auch in ungewohntem oder komplexem Kontext zu entwickeln und sinnvolle Lösungen der Aufgabenstellung in angemessener Zeit und sicher umzusetzen."];
+const WR_U=["sind in der Lage, fachbezogen zu argumentieren und sich fachbezogen auszutauschen.","erkennen (aufgrund von Diskussionen und der Zusammenarbeit mit anderen) Konfliktpotentiale und reflektieren/berücksichtigen unterschiedliche Sichtweisen/Interessen anderer Beteiligter.","können das eigene (berufliche) Handeln unter ethisch-moralischen Gesichtspunkten hinterfragen."];
+const WR_M=["können ihr Wissen und ihre Kompetenz, Probleme im jeweiligen Fachgebiet zu lösen, erfolgreich anwenden.","können selbständig Informationen sammeln und eigenständig weiterlernen.","können neues Wissen in größere Kontexte einordnen.","können verschiedene Lösungsmöglichkeiten systematisch und strukturiert anwenden, indem sie grundsätzliche Entscheidungshilfen und Checklisten an die Hand geliefert bekommen."];
+const IG_L=["Fecker, E.: Geotechnische Messgeräte und Feldversuche im Fels, Enke Verlag Stuttgart","Dachroth, W.R.: Handbuch Baugeologie und Geotechnik, Springer, Berlin","Fecker, E., Reik, G.: Baugeologie, Springer","Prinz, H.: Abriss der Ingenieurgeologie, Spektrum Akademischer Verlag","Genske, D.D.: Ingenieurgeologie: Grundlagen und Anwendung, Springer, Berlin","Hölting, B., Coldewey, W. G.: Hydrogeologie: Einführung in die Allgemeine und Angewandte Hydrogeologie, Spektrum Akademischer Verlag"];
+const NEU="Jeweils neueste Auflage";
+const GBT="Witt, K. J. (Hrsg.): „Grundbautaschenbuch“, Teile 1 bis 3, Ernst und Sohn";
+const PRJ_F=["können selbstständig eine Projektaufgabe aus der Praxis des Grund- und Tunnelbaus strukturieren, Planungsabläufe festlegen und Arbeitspakete in Gruppen mit intensiver Abstimmung untereinander bearbeiten.","können eine Baugrunderkundung zielgerichtet planen, Versuchsprogramme festlegen und auswerten sowie Restrisiken bewerten.","können ein digitales Baugrundmodell erstellen.","können eine geeignete Baustellenlogistik mit zugehörigen Abläufen, temporären Konstruktionen und dem zugehörigen Flächenbedarf erarbeiten.","können temporäre und permanente Bauwerke oder Sicherungsmaßnahmen unter Anwendung von geeigneten Rechenprogrammen dimensionieren und zeichnerisch darstellen.","können Bauabläufe und zugehörige Massen in einen für das Gesamtprojekt geltenden Bauzeitenplan einarbeiten, Abhängigkeiten aufzeigen und Meilensteine definieren.","können Auswirkungen des Bauens auf die Umgebung und Umwelt ermitteln, bewerten und ggfs. geeignete Maßnahmen zur Minimierung der Auswirkungen vorschlagen."];
+const PRJ_U=["können Teamarbeit im Projekt und in Teilgruppen organisieren, Bearbeitungszeiten sinnvoll nutzen und Ergebnisse nachvollziehbar darstellen und präsentieren.","leisten durch konstruktives und konzeptionelles Arbeiten in einer Projektstruktur mit ihrem Wissen und ihren individuellen Fähigkeiten einen Beitrag zu einem Gesamterfolg.","finden in der Zusammenarbeit mit ihren Kommilitonen zielorientierte Arbeitsaufteilungen.","nutzen ihre Kompetenzen aus den Fachbereichen der Wirtschaft, des Rechts und des Baumanagements für einen gesamtheitlichen Lösungsansatz.","erkennen Konfliktpotentiale, reflektieren diese und entwickeln soziale Kompetenzen für Führungsaufgaben."];
+const PRJ_M=["können für eine gegebene Situation unter Berücksichtigung vielschichtiger Aspekte, wie z.B. Vorgaben der Planfeststellung, in eigenständiger Abstimmung einen Entwurf für eine übergreifende Grund- und Tunnelbauaufgabe strukturieren, systematisieren und auf dieser Grundlage unter praxisnaher Berücksichtigung komplexer Gegebenheiten Lösungsmöglichkeiten entwickeln, vergleichen und bewerten."];
+const PRJ_I=["Die Studierenden befassen sich mit einer realistischen Projektaufgabe aus dem Grund- und Tunnelbau (Praxisbeispiel).","Vorhandene Unterlagen werden beschafft, ausgewertet, die gegebenen Bedingungen durch die vorhandenen Örtlichkeiten erfasst und berücksichtigt.","Die Gruppe bearbeitet das Projekt als gemeinsame Aufgabe und schafft selbstständig passende Organisationsstrukturen (Planungsleiter, Planungsterminplan, Projektbesprechungen, Aufteilung der Projektarbeit in Untergruppen mit Spezialaufgaben).","Für die Herstellung der Bauwerke sind Konzepte (Logistik, Baustelleneinrichtungen, Bauabläufe, Termine) zu entwickeln und sämtliche temporäre und permanente Konstruktionen sind zu entwerfen und überschlägig zu dimensionieren.","Die Betreuer übernehmen die Aufgaben des Bauherrn und liefern die von den Studenten angeforderten Unterlagen.","Die Planungsergebnisse werden fortlaufend miteinander abgestimmt und zu einer stimmigen Gesamtlösung zusammengeführt. Sie sind in einem Bericht, entsprechenden Plänen und Berechnungsergebnissen zu dokumentieren und in einer Präsentation vorzustellen."];
+const PRJ_DOZ="Prof. Dr.-Ing. Carola Vogt-Breyer, Prof. Dr.-Ing. Thomas Benz (Geo), Prof. Dr. Paul Gehwolf sowie weitere Dozenten und Lehrbeauftragte des Masterstudiengangs Geotechnik/Tunnelbau";
+const PRJ_TEAM="In der Regel bieten 2 Dozenten des Studiengangs fächerübergreifend ein Projekt an, welches durch die Studierenden arbeitsteilig in Projektteams bearbeitet wird. Die Projektteams organisieren und koordinieren ihre Arbeitsteilung selbst und bemühen sich um ein strukturiertes und methodisches Projektmanagement. Die Dozenten fungieren als Betreuer und Berater der Projektteams.";
+
+/* ---------- Module ---------- */
+const M=[
+{id:"strukturmechanik",n:"Strukturmechanik",v:"Prof. Dr.-Ing. Falko Dieringer",cp:4,sws:4,wl:120,pr:60,ss:60,ang:"so",vz:1,tz:1,typ:"Pflicht",dauer:"1 Semester",
+ kurz:"Klausur 180 Min.",
+ ziele:["sind in der Lage, baustatische Fragestellungen zu komplexen Tragwerken statisch zu beurteilen und diese mit geeigneten Rechenverfahren zu analysieren.","sind in der Lage, Einflüsse aus der Boden-Bauwerk-Interaktion zu bewerten.","sind in der Lage, baudynamische Verfahren für baupraktische Fragestellungen sicher anzuwenden."],
+ vor:"keine",verw:"Master Konstruktiver Ingenieurbau, Modul: Strukturmechanik 1",
+ vl:["Finite Elemente Methode (FEM): Studienarbeit","Baudynamik: Studienarbeit"],pl:"Gemeinsame Klausur 180 Min.",end:"Endnote der Klausur",sonst:"keine",upd:"15.12.2024",
+ lv:[
+ {n:"Finite Elemente Methode (FEM)",form:"Vorlesung",cp:2,sws:2,sem:"1 VZ, 1 TZ",doz:"Prof. Dr.-Ing. Stefan Kimmich",
+  f:["erwerben ergänzende und vertiefte Kenntnisse der numerischen Strukturmechanik mit Anwendungen in der FEM.","erwerben ergänzende und vertiefte Kenntnisse der theoretischen Grundlagen der FEM und der Kompetenz zur praxisbezogenen Anwendung im Ingenieurbau.","können die erlernten Fertigkeiten bei der Erstellung und Bewertung von FE-Modellen anwenden."],
+  u:SM_U,m:SM_M,
+  i:["Übersicht und Grundlagen","Einführung in die Methode der finiten Elemente","Direkte Steifigkeitsmethode","Werkstoffgesetze und Elementtypen","Numerische Lösungsstrategien","Anwendungsspektrum der finiten Elemente","Modellbildung und -bewertung mit finiten Elementen"],
+  l:["Kimmich, Stefan: Vorlesungsmanuskript - Numerische Mathematik und Anwendung der FEM, 2016, HFT-Stuttgart.","Bathe, K.J: Finite-Elemente-Methode, 2. Aufl., Springer Verlag, 2002, Berlin.","Hartmann, F., Katz, C.: Statik mit Finiten Elementen, Springer Verlag, 2002, Berlin.","Werkle, Horst: Finite Elemente in der Baustatik, Vieweg-Verlag, 2008, Wiesbaden."]},
+ {n:"Baudynamik",form:"Vorlesung",cp:2,sws:2,sem:"1 VZ, 1 TZ",doz:"Prof. Dr.-Ing. Falko Dieringer, Prof. Dr.-Ing. Thomas Benz (Geo)",
+  f:["erwerben ein Verständnis für die grundlegenden Zusammenhänge der dynamischen Beanspruchung von Boden und von Bauwerken.","können die erlernten Fähigkeiten und Fertigkeiten, um baudynamische Methoden – unter Berücksichtigung der technischen Baubestimmungen – auf praktische Aufgabenstellungen sicher anzuwenden."],
+  u:SM_U,m:SM_M,
+  i:["Grundbegriffe der Baudynamik","Ein- und Mehrfreiheitsgradsysteme","Zeitintegrationsverfahren","Modalanalyse","Bauwerke unter Erdbebenbelastung","Erdbebensicheres Konstruieren","Numerische Behandlung von Erdbebenbelastung auf Bauwerke","Sonderfälle von dynamischen Belastungen auf Bauwerke","Wellenausbreitung im Boden","Dynamische Bodenparameter","Site Response Analyse","Tunnelbauwerke unter Erdbebeneinwirkung","Geländesprünge unter Erdbebeneinwirkung"],
+  l:["Petersen, Christian, 1996: Dynamik der Baukonstruktionen, Vieweg & Sohn, Braunschweig/Wiesbaden","Werkle, Horst, 2008: Finite Elemente in der Baustatik - Statik und Dynamik der Stab- und Flächentragwerke, 3. Auflage, Vieweg & Sohn, Braunschweig/Wiesbaden","Meskouris, Konstantin, 2011: Bauwerke und Erdbeben, Vieweg + Teubner Verlag, Wiesbaden"]}
+ ]},
+
+{id:"geomechanik-1",n:"Geomechanik 1",v:"Prof. Dr.-Ing. Thomas Benz (Geo)",cp:4,sws:4,wl:120,pr:60,ss:60,ang:"so",vz:1,tz:1,typ:"Pflicht",dauer:"1 Semester",
+ kurz:"Klausur 120 Min.",
+ ziele:["können das Spannungs-Dehnungs-Verhalten von Böden aus Laborversuchen ableiten, interpretieren und in Form von Bodenkennwerten in die Lösung geotechnischer Problemstellungen einbringen.","können geotechnische Berechnungsverfahren anwenden und diese auf Grundlage bodenmechanischer Prinzipien begründen.","können die Entstehung von Locker- und Festgesteinen erklären. Sie sind somit in der Lage die Herkunft und Eigenschaften eines Baugrunds aus geologischer Sicht einzuordnen und diesen ingenieurgeologisch-geotechnisch zu beschreiben und zu klassifizieren.","können Einflüsse geologischer Gegebenheiten, wie z.B. Lagerungsstörungen, auf das Bauen beschreiben und Möglichkeiten der Baugrunderkundung diskutieren."],
+ vor:"keine",verw:"keine",vl:["Bodenmechanik 1: Studienarbeit","Ingenieurgeologie 1: Kurzvortrag, Studienarbeit"],pl:"Klausur 120 Min.",end:"Endnote der Klausur",sonst:"keine",upd:"15.12.2024",
+ lv:[
+ {n:"Bodenmechanik 1",form:"Vorlesung, Labor",cp:2,sws:2,sem:"1 VZ, 1 TZ",doz:"Prof. Dr.-Ing. Thomas Benz",
+  f:["können die Grundlagen der Kontinuumsmechanik – insoweit sie für die Bodenmechanik von Bedeutung sind – erklären, Spannungstransformationen durchführen sowie Spannungsverteilungen im Boden bestimmen.","können das Spannungs-Dehnungs-Verhalten von Lockergesteinen auf Basis bodenmechanischer und bodenhydraulischer Modelle beschreiben und Parameter für diese Modelle im Labor ermitteln, z.B. Steifemodul, Durchlässigkeitsbeiwert oder Konsolidationsbeiwert.","können Verfahren zur Bestimmung des (Zeit-) Setzungsverhaltens erklären und auf praktische Gründungssituationen anwenden.","können Annahmen und Vereinfachungen der diskutierten Berechnungsverfahren bodenmechanisch begründen und daraus resultierende Anwendungsgrenzen der Berechnungsverfahren für die Praxis benennen und identifizieren, wann ggfs. durch den Einsatz alternativer Berechnungsverfahren Ressourcen eingespart werden können.","können die Grundzüge der Critical State Soil Mechanics skizzieren und auf bodenmechanische Probleme anwenden."],
+  u:GM_U,m:["sind in der Lage, auf Basis der diskutierten bodenmechanischen Modelle und Beschreibungen eigenständig Pläne für die Erkundung und Untersuchung von Baugrund zu entwickeln und zu optimieren.",...GM_M],
+  i:["Grundlagen der Kontinuumsmechanik, Invarianten","Spannungstransformation, Hauptspannungen, Mohr’scher Kreis","Spannungsberechnung und Setzungsberechnung im elastischen Halbraum","Durchführung und Auswertung bodenmechanischer Laborversuche (Ödometerversuch, Durchlässigkeit)","Zeitsetzungsverhalten (Konsolidation & Kriechen)","Critical State-Theorie: Normal Compression Line, Swelling Line, Critical State Line (CSL)","Laborpraktikum in Kleingruppen","Ergänzende Spezialthemen"],
+  l:["Verruijt, A.: „Soil Mechanics“, TUDelft Open Course Ware.","Terzaghi, K., Peck, R. B., Mesri, G.: „Soil Mechanics in Engineering Practice“, John Wiley & Sons",GBT+".","Schmidt, H.-H., Buchmaier, R., Vogt-Breyer, C.: „Grundlagen der Geotechnik“, Springer","Atkinson, J.: „The Mechanics of Soils and Foundations“. McGraw-Hill","Kolymbas, D.: „Geotechnik – Bodenmechanik und Grundbau“, Springer"],ln:NEU},
+ {n:"Ingenieurgeologie 1",form:"Vorlesung, Übung",cp:2,sws:2,sem:"1 VZ, 1 TZ",doz:"Dipl.-Geol. Dr.-Ing. Marcus Schneider",
+  f:["können die Bildung und die Veränderung von Gesteinen beschreiben und somit die Entstehung von Baugrund erklären.","können Möglichkeiten der Baugrunderkundung diskutieren und geeignete Verfahren und Geräte abhängig von den örtlichen und geologischen Randbedingungen wählen.","können Einflüsse geologischer Gegebenheiten wie z.B. Störungen, Dolinen, instabile Hänge, auf das Bauen beschreiben."],
+  u:GM_U,m:GM_M,
+  i:["Gesteinskunde (Gesteine, Minerale)","Geologische Strukturen","Abriss der Geologie von Deutschland","Ingenieurgeologische Beschreibung und Klassifizierung von Gesteinen und Gebirge (Beschreibung von Fest- und Lockergestein)","Wasser im Baugrund","Methoden der Baugrunduntersuchung (direkte – indirekte Untersuchungsmethoden, geophysikalische Untersuchungen, Bohrlochversuche, Kartierungen, Laboruntersuchungen)","Darstellung von Baugrunduntersuchungsergebnissen","Geomechanische Anwendung der Lagenkugel"],
+  l:IG_L,ln:NEU}
+ ]},
+
+{id:"geomechanik-2",n:"Geomechanik 2",v:"Prof. Dr.-Ing. Thomas Benz (Geo)",cp:8,sws:7,wl:240,pr:105,ss:135,ang:"wi",vz:2,tz:2,typ:"Pflicht",dauer:"1 Semester",
+ kurz:"Klausur 150 Min. + Studienarbeit",
+ ziele:["können das Spannungs-Dehnungsverhalten von Boden mit Hilfe elasto-plastischer Modelle in numerischen Berechnungen simulieren und die zugehörigen Materialparameter aus Laborversuchen ableiten.","können geotechnische Berechnungsverfahren anwenden und diese auf Grundlage bodenmechanischer Prinzipien begründen.","können Formänderungs- und Festigkeitseigenschaften von Fels aus Laborversuchen und empirischem Wissen ableiten und unter Verwendung felsmechanischer Berechnungsverfahren praktische Problemstellungen des Fels- und Tunnelbaus lösen.","können ingenieurgeologische Arbeiten und Aufgaben, die sich bei Planung und Bau von Tunnelbauwerken ergeben, benennen und durchführen sowie geodynamische Prozesse und deren Auswirkungen auf Umwelt und Gesellschaft benennen und einordnen."],
+ vor:"keine",verw:"keine",vl:["Bodenmechanik 2: keine","Felsmechanik: Referat","Ingenieurgeologie 2: Kurzvortrag (entfällt, wenn in Ingenieurgeologie 1 bereits erbracht), Studienarbeit"],
+ pl:["Bodenmechanik 2 und Ingenieurgeologie 2: Klausur 150 Min.","Felsmechanik: benotete schriftliche Studienarbeit"],end:["Klausur: 75 %","Benotete schriftliche Studienarbeit: 25 %"],sonst:"keine",upd:"15.12.2024",
+ lv:[
+ {n:"Bodenmechanik 2",form:"Vorlesung, Übung",cp:4,sws:3,sem:"2 VZ, 2 TZ",doz:"Prof. Dr.-Ing. Thomas Benz (Geo)",
+  f:["können die Plastizitätstheorie – insoweit sie für die Anwendung in der Bodenmechanik von Bedeutung ist – erklären und auf die Modellierung geotechnischer Materialien anwenden.","können das Spannungs-Dehnungsverhalten von Boden mit Hilfe elasto-plastischer Modelle unter Berücksichtigung geeigneter Materialparameter beschreiben.","können geotechnische Berechnungsverfahren für den Grenzzustand der Tragfähigkeit anwenden und diese auf Grundlage bodenmechanischer Prinzipien begründen sowie Annahmen und Vereinfachungen benennen.","können identifizieren, wann ggfs. durch den Einsatz alternativer Berechnungsverfahren Ressourcen eingespart werden können."],
+  u:GM_U,m:GM_M,
+  i:["Grundlagen der Elasto-Plastizität","Assoziierte und nicht-assoziierte Plastizität; Dilatanz","Definition und Anwendung nichtlinearer Materialmodelle","Ableitung von Materialkennwerten aus Laborversuchen","Lamellenverfahren","Rankine und Prandtl Spannungsfelder","Grundbruch – Ableitung für gewichtslosen Boden","Erddrucktheorien – Ableitung aus Spannungsfeldern"],
+  l:["Verruijt, A.: „Soil Mechanics“, TUDelft Open Course Ware",GBT,"Schmidt, H.-H., Buchmaier, R., Vogt-Breyer, C.: „Grundlagen der Geotechnik“, Springer","Schmidt, H.-H., et al.: Grundlagen der Geotechnik, Teubner","Potts, D., Zdravkovic, L.: Finite element analysis in geotechnical engineering, Theory","Kolymbas, D.: Geotechnik – Bodenmechanik und Grundbau, Springer"],ln:NEU},
+ {n:"Felsmechanik",form:"Vorlesung, Labor",cp:2,sws:2,sem:"2 VZ, 2 TZ",doz:"Prof. Dr.-Ing. Thomas Benz (Geo)",
+  f:["können Gestein und Gebirge klassifizieren und, basierend auf der Auswertung von Laborversuchen und empirischen Daten, geeignete Rechenparameter und Modelle für die mechanische Beschreibung dieser Materialien wählen, um Problemstellungen des Fels- und Tunnelbaus zu lösen.","können die Raumstellung von Trennflächengefügen kartieren und unter Berücksichtigung ihrer mechanischen Eigenschaften Standsicherheitsanalysen im Fels- und Tunnelbau durchführen."],
+  u:GM_U,m:GM_M,
+  i:["Spannungs-Verformungsverhalten von Gestein/Trennflächen/Gebirge","Festigkeitshypothesen für Gestein/Trennflächen/Gebirge","Mechanische Beschreibung von Trennflächeneigenschaften, Isotropie – Anisotropie","Felsmechanische Laboruntersuchungen","Standsicherheit von Felsböschungen, Bemessungsansätze für Stützmaßnahmen","Bautechnische Klassifikation von Fels","Grundwasserströmung in Fels"],
+  l:["Wittke, W.: Rock Mechanics Based on an Anisotropic Jointed Rock Model, Ernst und Sohn","Wyllie, C., Mah, W.: Rock Slope Engineering, Taylor & Francis Ltd","DGGT: Empfehlungen des Arbeitskreises „Versuchstechnik Fels“",GBT],ln:NEU},
+ {n:"Ingenieurgeologie 2",form:"Vorlesung, Übung",cp:2,sws:2,sem:"2 VZ, 2 TZ",doz:"Dipl.-Geol. Dr.-Ing. Marcus Schneider",
+  f:["können Methoden der Baugrunduntersuchung einordnen sowie Baugrunderkundungen planen und deren Ergebnisse darstellen.","können international gebräuchliche Gebirgsklassifizierungssysteme anwenden.","können ingenieurgeologische Arbeiten und Aufgaben, die sich bei Planung und Bau von Tunnelbauwerken ergeben, benennen und durchführen.","können geodynamische Prozesse mit ihren Auswirkungen auf die Umwelt und Gesellschaft beschreiben, insbesondere Hangbewegungen, Vulkanismus, Altbergbau."],
+  u:GM_U,m:GM_M,
+  i:["Methoden der Baugrunduntersuchung (direkte – indirekte Untersuchungsmethoden, geophysikalische Untersuchungen, Bohrlochversuche, Kartierungen, Laboruntersuchungen)","Mechanische und chemische Gesteins- und Gebirgseigenschaften (u.a. Abrasivität, Quell- und Schwellprozesse)","Darstellung von Baugrunduntersuchungsergebnissen","Geodynamische Prozesse und Risiken (Erdbeben, Vulkanismus, Verwitterung, Verkarstung, Windverfrachtung, Hang- und Böschungsrutschungen, Bergbau)","Ingenieurgeologische Phänomene und Aufgaben im Tunnelbau (Gebirgsdruck, Spannungsverteilung, Bergwasser, Gasführung, Gebirgswärme, Gebirgsschläge, Trennflächengefüge)","Quantitative und qualitative Gebirgsklassifikationssysteme","Geomechanische Anwendung der Lagenkugel"],
+  l:IG_L,ln:NEU}
+ ]},
+
+{id:"numerische-verfahren",n:"Numerische Verfahren in der Geotechnik",v:"Prof. Dr.-Ing. Thomas Benz (Geo)",cp:5,sws:4,wl:150,pr:60,ss:90,ang:"wi",vz:2,tz:2,typ:"Pflicht",dauer:"1 Semester",
+ kurz:"Studienarbeit + Klausur 90 Min.",
+ ziele:["können Verformungen und Tragfähigkeiten geotechnischer Konstruktionen mit Hilfe der Methode der finiten Elemente berechnen und die Qualität des Berechnungsergebnisses beurteilen.","können Strömungsvorgänge und Transportvorgänge in porösen und geklüfteten Medien beschreiben und analytische sowie numerische Modelle für die Berechnung von Strömungsvorgängen erstellen, kalibrieren und auswerten.","können in der Modellbildung verwendete Berechnungsparameter erklären und ggfs. aus Versuchen ableiten.","können analytische Berechnungsergebnisse den Ergebnissen numerischer Berechnungen gegenüberstellen und ggfs. Bemessungsregeln aus den Berechnungsmodellen ableiten."],
+ vor:"keine",verw:"keine",vl:"Geohydraulik: Studienarbeit",
+ pl:["Verformungs- und Tragfähigkeitsanalysen: Benotete schriftliche Studienarbeit","Geohydraulik: Klausur 90 Min."],end:["Benotete schriftliche Studienarbeit: 60 %","Klausur: 40 %"],sonst:"keine",upd:"15.12.2024",
+ lv:[
+ {n:"Finite Elemente in der Geotechnik",form:"Vorlesung, Übung",cp:3,sws:2,sem:"2 VZ, 2 TZ",doz:"Prof. Dr.-Ing. Thomas Benz (Geo)",
+  f:["können numerische Verfahren, die in der geotechnischen Praxis Anwendung finden, benennen und die Abläufe der Verfahren in mathematisch-mechanischer Hinsicht skizzieren bzw. im Fall der Methode der Finiten Elemente (FEM) detailliert erklären.","können geotechnische Gebrauchstauglichkeits- und Standsicherheitsuntersuchungen unter Verwendung der nichtlinearen FEM durchführen und die Ergebnisse der Untersuchungen dokumentieren und beurteilen."],
+  u:["sind in der Lage, selbstständig sowie im Team Lösungen auf vorgegebene Fragestellungen zu erarbeiten, zu dokumentieren und zu präsentieren."],
+  m:["sind in der Lage, auf Basis der im Rahmen der Veranstaltung analysierten und diskutierten Randwertprobleme eigenständig FE-Modelle für neue Problemstellungen zu entwickeln."],
+  i:["Überblick über numerische Verfahren in der Geotechnik","Anwendung der Methode der Finiten Elemente (FEM) für folgende Problemklassen: Elementversuche, Kreisplatte, Streifenlast, Stützwand, Baugrubenverbau, Tunnelquerschnitt; Pfähle, Durchströmung eines Dammes; Zeitsetzung","Kontrolle von Ergebnissen durch Vergleich mit geschlossenen Lösungen soweit verfügbar; Plausibilitätsprüfungen","Vergleich linearer und nicht-linearer Berechnungen; Parameterbestimmung im Falle nichtlinearen Stoffverhaltens","Vergleich drainierter und undränierter Berechnungen; Diskussion möglicher Berechnungsansätze zur Simulation undränierten Verhaltens","Analyse von Strömungskräften und Porenwasserdruckermittlung","Besonderheiten der Geotechnik (Aushub, Kontaktelemente, Anker, TBM Tunnel, NATM Tunnel, φ-c-Reduktion)"],
+  l:["Bathe, K.-J.: Finite-Elemente-Methoden, Springer",GBT,"DGGT: Empfehlungen des Arbeitskreises 1.6 „Numerik in der Geotechnik“ – EANG, Ernst & Sohn","Potts, D. / Zdravkovic, L.: Finite Element Analysis in Geotechnical Engineering: Volume I Theory, Telford","Potts, D. / Zdravkovic, L.: Finite Element Analysis in Geotechnical Engineering: Volume II Application, Telford"],ln:NEU},
+ {n:"Geohydraulik",form:"Vorlesung, Übung",cp:2,sws:2,sem:"2 VZ, 2 TZ",doz:"Dr.-Ing. Ulrich Lang",
+  f:["können Strömungsvorgänge in porösen Medien beschreiben und für einfache geometrische Konfigurationen analytisch berechnen sowie Bemessungsregeln für den hydraulischen Grundbruch und die Ergiebigkeit von Brunnen ableiten.","können die Grundlagen der numerischen Verfahren der Finiten Differenzen und Finiten Elemente verstehen und diese auf Strömungsvorgänge übertragen und so einfache numerische Modelle aufbauen, kalibrieren und auswerten.","können Verfahren für poröse Medien auf geklüftete Medien übertragen und Transportprozesse in porösen Grundwasserleitern beschreiben und anhand analytischer Verfahren berechnen sowie advektive und dispersive Transportvorgänge in numerischen Modellen anwenden.","können aus Pumpversuchen hydraulische Kenngrößen für Berechnungen ableiten."],
+  u:["sind in der Lage, selbstständig sowie im Team Lösungen auf vorgegebene Fragestellungen zu erarbeiten, zu dokumentieren und zu präsentieren."],
+  m:["sind in der Lage, auf Basis der im Rahmen der Veranstaltung erlernten numerischen Verfahren eigenständig FD-Modelle für zwei- und dreidimensionale Strömungskonfigurationen zu entwickeln."],
+  i:["Hydrogeologische und hydraulische Grundbegriffe","Grundgleichungen der Grundwasserströmung","Lösungen für Strömungsprobleme (1D, 2D-horizontal eben) für Grabenströmung und Brunnenströmung in Kombination mit der Superpositions- und Fragmentenmethode","Grundlagen des Aufbaus und der Anwendung von Grundwasserströmungsmodellen und Grundlagen folgender numerischer Verfahren: Finite-Differenzen, Finite-Elemente, Finite-Volumen","Erstellung von numerischen Modellen unter Berücksichtigung der Grundvoraussetzungen durch hydrogeologische Modelle",{t:"Anwendung von Grundwassermodellen",i:["Modellaufbau","Modellkalibrierung","Modellüberprüfung","Modellanwendung"]},{t:"Stofftransport im Grundwasserleiter",i:["Particle Tracking (Bahnlinien)","Stofftransport mit Euler- und Lagrange-Ansatz"]},{t:"Sonderfälle der Modellierung",i:["Dichtegetriebene Transportprozesse","Mehrphasenströmung","diskrete Kluftmodellierung"]},"Computerübung","Fallbeispiele"],
+  l:["Lang, U.: Geohydraulik, Vorlesungsskript","Kinzelbach, W.: Numerische Methoden zur Modellierung des Transports von Schadstoffen im Grundwasser, Schriftenreihe gwf Wasser Abwasser Band 21, Oldenbourg","Beims U.: DVGW Lehr- und Handbuch Wasserversorgung Band 1 „Grundwasserhydraulik“, Oldenbourg","Schriftenreihe der Deutschen Gesellschaft für Geowissenschaften e.V., H. 10 (1999) „Hydrogeologische Modelle – Ein Leitfaden für Auftraggeber, Ingenieurbüros und Fachbehörden in der Grundwasserwirtschaft“, 36 S., 4 Abb., 2 Tab.","Busch, K.-F., Luckner, L.: Geohydraulik, Enke","Kinzelbach, W., Rausch, R.: Grundwassermodellierung. Eine Einführung mit Übungen, Gebr. Borntraeger","Bear, J.: Hydraulics of Groundwater, McGraw Hill","DVGW Arbeitsblatt W107: Aufbau und Anwendung numerischer Grundwassermodelle in Wassergewinnungsgebieten"],ln:NEU}
+ ]},
+
+{id:"stahl-stahlbeton",n:"Stahl- und Stahlbetonbau in der Geotechnik",v:"Prof. Dr.-Ing. Birol Fitik",cp:5,sws:3,wl:150,pr:45,ss:105,ang:"so",vz:1,tz:3,typ:"Pflicht",dauer:"1 Semester",
+ kurz:"Klausur 150 Min.",
+ ziele:["sind in der Lage, die vermittelten Grundlagen des Stahl- und Stahlbetonbaus aus dem grundständigen Studiengang zu erweitern.","können vertiefte Kenntnisse und Fertigkeiten in für den Grund- und Tunnelbau wesentlichen Themenfeldern Rissbreitenbeschränkung und Konstruieren entwickeln.","sind in der Lage, Lösungen mit Hilfe der Bemessung und Konstruktion von Stahlbetonkonstruktionen mit Stabwerkmodellen zu erarbeiten.","können vertiefte Kenntnisse und Fertigkeiten für die Anwendung der allgemeinen Nachweisverfahren für Stahlbauteile im Anwendungsbereich der Geotechnik und des Grundbaus (Verbauten, Stützwände, Gurtungen, usw.) entwickeln.","entwickeln die Kompetenz für den Entwurf, die Bemessung und die Konstruktion von ausgewiesenen Stahlkonstruktionen im Grundbau und Tunnelbau am Beispiel von Spundwänden und Wellstahlunterführungen."],
+ vor:"keine",verw:"keine",vl:["Stahlbetonbau: Studienarbeit","Stahlbau: Studienarbeit"],pl:"Gemeinsame Klausur als Modulprüfung 150 Min. – Teil Stahlbetonbau 90 Min. / Stahlbau 60 Min.",end:"Endnote gemäß Gesamtpunktzahl beider Teile.",sonst:"keine",upd:"09.12.2024",
+ lv:[
+ {n:"Stahlbetonbau",form:"Vorlesung, Integrierte Übung",cp:3,sws:2,sem:"1 VZ, 3 TZ",doz:"Prof. Dr.-Ing. Birol Fitik",
+  f:["können vertiefte Kenntnisse und Fertigkeiten in für den Grund- und Tunnelbau wesentlichen Themenfeldern Rissbreitenbeschränkung und Konstruieren entwickeln.","sind in der Lage, Lösungen mit Hilfe der Bemessung und Konstruktion von Stahlbetonkonstruktionen mit Stabwerkmodellen zu erarbeiten."],
+  u:["können selbständig arbeiten.","können eigene Wissenslücken erkennen und schließen.","sind aufgrund der Interaktivität der Vorlesung in der Lage, untereinander und mit dem Dozenten auf hohem Niveau zu kommunizieren.","können komplexe fachbezogene Inhalte klar und zielgruppengerecht präsentieren und verteidigen."],
+  m:ST_M,
+  i:["Aufarbeitung, Festigung und Abrundung der Grundlagen des Stahlbetonbaus auf Grundlage der aktuellen Vorschriften","Theorie und Praxis der Rissbreitenbeschränkung","Konstruieren mit Stabwerkmodellen"],
+  l:["Skript zur Lehrveranstaltung","Bautechnische Zahlentafeln (verschiedene)","Finckh, Stahlbetonkonstruktion: Von der Bemessung über die Konstruktionsregeln zum Bewehrungsplan (erfolgreich studieren), Springer Vieweg Verlag, 2023","Finckh, Stahlbetonkonstruktion 2: Von der Bauteilberechnung über die Bemessung zur Bauwerksplanung (erfolgreich studieren), Springer Vieweg Verlag, 2024","Finckh, Mit Stabwerkmodellen zur Bewehrungsführung: Detailnachweise im Stahlbetonbau (erfolgreich studieren), Springer Vieweg Verlag, 2023","Goris / Bender, Stahlbetonbau-Praxis nach Eurocode 2, Band 1 und 2, 7. Auflage 2023, Bauwerk-BBB-Beuth-Verlag","Zilch / Zehetmaier, Bemessung im Konstruktiven Ingenieurbau, 2. Auflage 2010, Springer Verlag"]},
+ {n:"Stahlbau",form:"Vorlesung, Integrierte Übung",cp:2,sws:1,sem:"1 VZ, 3 TZ",doz:"Prof. Dr.-Ing. Hans-Peter Günther",
+  f:["entwickeln vertiefte Kenntnisse und Fertigkeiten für die Anwendung der allgemeinen Nachweisverfahren für Stahlbauteile im Anwendungsbereich der Geotechnik und des Grundbaus (Verbauten, Stützwände, Gurtungen, usw.).","entwickeln die Kompetenz für den Entwurf, die Bemessung und die Konstruktion von ausgewiesenen Stahlkonstruktionen im Grundbau und Tunnelbau am Beispiel von Spundwänden und Wellstahlunterführungen."],
+  u:["können komplexe fachbezogene Inhalte klar und zielgruppengerecht präsentieren und verteidigen."],m:ST_M,
+  i:["Aufarbeitung, Festigung und Abrundung der Nachweisverfahren Elastisch – Elastisch und Elastisch – Plastisch für Stahlbauteile an ausgewiesenen Beispielen im Grundbau","Einführung in die Stabilitätstheorie und darauf aufbauender Nachweisverfahren an ausgewiesenen Beispielen im Grundbau","Einführung in die Konstruktion und Bemessung von Wellstahlunterführungen","Einführung in die Konstruktion und Bemessung von Stahlspundwänden"],
+  l:["Skript zur Lehrveranstaltung","Bautechnische Zahlentafeln (verschiedene)","Kahlmeyer/Hebestreit/Vogt: Stahlbau nach Eurocode, Werner-Verlag, aktuelle Auflage.","Kindmann/Krüger: Stahlbau – Teil 1: Grundlagen, Ernst & Sohn-Verlag, aktuelle Auflage","Wagenknecht, G.: Stahlbau-Praxis nach Eurocode 3, Band 1 und Band 2, Beuth Verlag GmbH, Berlin, aktuelle Auflage.","Dörken/Dehne/Kliesch: Baugruben und Gräben, Spundwände und Verankerungen, Böschungs- und Geländebruch. Grundbau in Beispielen Teil 3 nach Eurocode 7. Bundesanzeiger Verlag, aktuelle Auflage."]}
+ ]},
+
+{id:"planen-entwerfen",n:"Planen und Entwerfen in der Geotechnik",v:"Prof. Dr.-Ing. Carola Vogt-Breyer",cp:6,sws:4,wl:180,pr:60,ss:120,ang:"so",vz:1,tz:3,typ:"Pflicht",dauer:"1 Semester",
+ kurz:"Klausur 180 Min.",
+ ziele:["können auf vertiefte theoretische Kenntnisse zur Lösung konstruktiver Aufgabenstellungen im Erd-, Grund- und Tunnelbau zurückgreifen.","können aktuelle Regelwerke sicher anwenden und interpretieren.","können eine Baugrundsituation analysieren, angepasste Lösungen entwerfen, Alternativen bewerten und eine Optimierung vornehmen.","können vielfältige Aspekte einer Bauaufgabe (Wirtschaftlichkeit, Bauablauf, Umwelt, Ästhetik, Nachhaltigkeit ...) analysieren und bewerten."],
+ vor:"keine",verw:["Master Konstruktiver Ingenieurbau,","Modul: Planen und Entwerfen in der Geotechnik"],vl:["Planen und Entwerfen im Erd- und Grundbau: Studienarbeit, Referat","Planen und Entwerfen im Tunnelbau: Studienarbeit"],pl:"Klausur 180 Min.",end:"Endnote der Klausur",sonst:"keine",upd:"05.12.2024",
+ lv:[
+ {n:"Planen und Entwerfen im Erd- und Grundbau",form:"Vorlesung, Übung",cp:3,sws:2,sem:"1 VZ, 3 TZ",doz:"Prof. Dr.-Ing. Carola Vogt-Breyer",
+  f:["können die wesentlichen Grundlagen des Erd- und Grundbaus sicher und auch mit Bezug auf allgemeinere Zusammenhänge anwenden.","kennen die aktuellen Festlegungen der Regelwerke und können diese auf der Grundlage theoretischer Kenntnisse sinnvoll zum Entwurf und zur Bemessung von Konstruktionen im Erd- und Grundbau einsetzen.","können für vorgegebene Situationen Art und Umfang einer zielgerichteten Baugrunduntersuchung festlegen bzw. vorhandene Untersuchungen hinsichtlich Aussagekraft und Restrisiken bewerten.","sind in der Lage, Lösungen für Erddruckberechnungen für individuelle Einwirkungs- und Verformungssituationen zu entwickeln.","kennen Methoden zur differenzierten Berechnung der Standsicherheit und können die Eignung verschiedener Verfahren für die jeweiligen Gegebenheiten beurteilen.","sind in der Lage, bei einer geotechnischen Entwurfsaufgabe Alternativen einzubeziehen und Optimierung vorzunehmen."],
+  u:["können ihr Wissen und ihre Fähigkeiten nutzen, um selbständig für eine gegebene Baugrundsituation Konstruktionen zu entwerfen, zu bemessen und hinsichtlich vielfältiger Aspekte (Wirtschaftlichkeit, Bauablauf, Umwelt, Ästhetik, Nachhaltigkeit, ...) zu diskutieren.","sind in der Lage, eigene Schlussfolgerungen auf aktuellem Stand von Forschung und Anwendung zu vermitteln.","können gegenüber Studienkollegen und Lehrenden Lösungen sach- und fachbezogen auf wissenschaftlichem Niveau verteidigen.","ermöglichen durch ihr Sozialverhalten bei der Bearbeitung in Kleingruppen zielgerichtete Bearbeitungsprozesse."],
+  m:["können auf der Grundlage einer Baugrundbeschreibung geotechnische Problemstellungen mit konstruktiver Ausrichtung (Stützkonstruktionen, Verbauten, u.ä.) strukturieren, systematisieren und auf dieser Grundlage verschiedene Lösungsmöglichkeiten entwickeln, vergleichen und bewerten.","sind in der Lage, ihre Planungen und deren Folgen in Bezug auf gesellschaftliche Erwartungen zu reflektieren und ihr berufliches Handeln weiterzuentwickeln."],
+  i:["Festigung der Grundlagen der Geotechnik","Prinzipien der aktuellen Normung","Grundlagen und Vorgehensweisen zur Erstellung und Bewertung Geotechnischer Berichte","Vertiefung der Erddrucktheorien unter Berücksichtigung besonderer Randbedingungen und räumlicher Situationen","Vertiefung und Erweiterung der Kenntnisse zu Berechnungsmethoden zum Nachweis einer Gesamtstandsicherheit","Entwurfsprinzipien und Nachweisverfahren für konstruktive Böschungssicherungen mit Bewehrungselementen","Entwurfsprinzipien und Nachweisverfahren für verankerte Baugrubensicherungen"],
+  l:["Schmidt, H.-H., Buchmaier, R., Vogt-Breyer, C. (2023): „Grundlagen der Geotechnik“, Springer.","Ziegler, M. (2012): „Geotechnische Nachweise nach EC 7 und DIN 1054“, Ernst & Sohn.","Möller, G. (2017): „Geotechnik“, Ernst & Sohn.","Kuntsche, K., Richter S. (2021): „Geotechnik“ Springer Vieweg.","Grundbautaschenbuch (2018), Teil 1 bis 3, Ernst & Sohn.","Empfehlungen des Arbeitskreises „Baugruben“ (EAB) (2021), Ernst & Sohn.","Empfehlungen des Arbeitsausschusses „Ufereinfassungen“, Häfen und Wasserstraßen (EAU) (2020), Ernst & Sohn.","Empfehlungen für Bewehrungen aus Geokunststoffen (EBGEO) (2010), Ernst & Sohn.","Hettler, Triantafyllidis, Weißenbach (2018) Baugruben, Berechnungsverfahren, Ernst & Sohn."]},
+ {n:"Planen und Entwerfen im Tunnelbau",form:"Vorlesung, Übung",cp:3,sws:2,sem:"1 VZ, 3 TZ",doz:"Prof. Dr. Paul Gehwolf",
+  f:["haben ein tiefgreifendes Verständnis für das Entwerfen und Gestalten von Bauwerken unter Tage.","kennen grundsätzliche Besonderheiten von untertägigen Hohlraumbauten und erkennen, auf welchen Grundlagen eine Tunnelbaukonstruktion aufbaut (Regellichtraum, statische Erfordernisse, Erfordernisse aus dem Ausbau und Betrieb).","kennen den Aufbau und die Systematik der erforderlichen statischen Nachweise im Tunnelbau.","kennen die Besonderheiten der verschiedenen Tunnelbauverfahren und können deren Eignung für verschiedene Gegebenheiten beurteilen.","kennen die Grundzüge der Bemessung und können überschlägige Bauwerksdimensionierung durchführen.","können das besondere Lastabtragungsverhalten von Tunnelbauwerken analysieren."],
+  u:["können ihre Kompetenzen für einen selbständig und in Kleingruppen anzufertigenden Entwurf einer Tunnelbaumaßnahme nutzen, bei dem vielfältige Aspekte der Herstellung als auch des späteren Betriebs zu berücksichtigen sind."],
+  m:["können auf der Grundlage vorgegebener Bedingungen eine tunnelbautechnische Aufgabe strukturieren, systematisieren und auf dieser Grundlage verschiedene Lösungsmöglichkeiten entwickeln, vergleichen und bewerten.","sind in der Lage, die Auswirkungen ihrer Planung auf gesellschaftliche, politische und soziale Erwartungen abzustimmen."],
+  i:["Einführung in die Grundlagen der Tunnelbaukonstruktion","Aufzeigen der Abläufe bei Planung und Entwurf von unterirdischen Bauwerken","Festlegung der Geometrie des Ausbruchquerschnitts (Querschnittgestaltung)","Darstellung der Einflüsse von äußeren und inneren Kräften auf den Querschnitt und des Spannungs- und Verformungszustandes","Überschlägige Ermittlung der Belastungen","Überschlägige Bemessung der Tunnelauskleidung und -sicherung","Darstellung der Stahlbetoninnenschalen mit Abdichtung","Analyse bestehender Bauwerke und Vortriebsverfahren"],
+  l:["Der Felsbau – Tunnelbau; Leopold Müller; Salzburg, Enke Verlag Stuttgart 1978.","Druckstollen und Druckschächte; G. Seeber; Salzburg, Enke Verlag","Handbuch des Tunnel- und Stollenbaus; Band 1: Konstruktionen und Verfahren, VGE Verlag Glückauf GmbH Essen, 2004","Handbuch des Tunnel- und Stollenbaus; Band 2: Grundlagen und Zusatzleistungen für Planung und Ausführung, VGE Verlag Glückauf GmbH Essen, 2004","Maschineller Tunnelbau im Schildvortrieb, B. Maidl u.a., Verlag Ernst & Sohn 2011 Berlin.","Empfehlungen für den Entwurf, die Herstellung und den Einbau von Tübbingringen; 2024","Rohrvortrieb Band 1 und Band 2, Statik, Planung, Ausführung; Dipl.-Ing. Max Scherle, Bauverlag GmbH, Wiesbaden Berlin.","Microtunnelbau, 4. Internationales Symposium Microtunnelbau, München, 1998; Herausgeber Messe München International A.A.Balkema, Rotterdam.","HOAI Textausgabe 2021, Bauverlag GmbH, Wiesbaden und Berlin."]}
+ ]},
+
+{id:"grundbau-spezialtiefbau",n:"Grundbau mit Spezialtiefbau",v:"Prof. Dr.-Ing. Carola Vogt-Breyer",cp:5,sws:4,wl:150,pr:60,ss:90,ang:"wi",vz:2,tz:4,typ:"Pflicht",dauer:"1 Semester",
+ kurz:"Benotete schriftliche Studienarbeit",
+ ziele:["stärken ihre Kompetenzen zur strukturierten Lösung geotechnischer Probleme aus dem erweiterten Bereich des Grundbaus und des Spezialtiefbaus, in dem spezielle Kenntnisse vermittelt werden.","sind in der Lage, Rechenmodelle und Verfahren zu analysieren und zu bewerten.","können ihre Kenntnisse auf konkrete Problemstellungen des Grundbaus und Spezialtiefbaus anwenden.","können Lösungsvorschläge bewerten und eigene Ergebnisse verteidigen."],
+ vor:"keine",verw:"keine",vl:"Referat",pl:"Benotete schriftliche Studienarbeit",end:"Endnote der benoteten schriftlichen Studienarbeit",sonst:"keine",upd:"05.12.2024",
+ lv:[
+ {n:"Grundbau mit Spezialtiefbau",form:"Vorlesung, Integrierte Übung",cp:5,sws:4,sem:"2 VZ, 4 TZ",doz:"Prof. Dr.-Ing. Carola Vogt-Breyer, Dr.-Ing. Thomas Voigt",
+  f:["sind in der Lage, den Einfluss von strömendem Grundwasser rechnerisch zu berücksichtigen und vorliegende Messreihen zielgerichtet zu interpretieren.","können Lösungen für die Herstellung und die Dimensionierung von Bauwerken im offenen Wasser entwickeln.","können Modelle zur Abbildung der Interaktion zwischen Baugrund und Bauwerk analysieren, bewerten und zielführend anwenden.","kennen eine Vielzahl von Verfahren und Geräten des Grundbaus und Spezialtiefbaus, können diese Verfahren in ihrer Eignung für gegebene Situationen bewerten und können dieses Wissen einsetzen, um Lösungen für geotechnische Aufgaben zu entwickeln.","kennen Verfahren, um benachbarte Bestandsgebäude zu sichern und können hierzu Tragfähigkeits- und Verformungsanalysen durchführen, um die Standsicherheit und die Gebrauchstauglichkeit zu beurteilen."],
+  u:["können ihr Wissen und ihre Fähigkeiten nutzen, um selbständig gegebene Problemstellungen zu analysieren, zu lösen und Optimierungen zu entwickeln.","können gegenüber Studienkollegen und Lehrenden Lösungen sach- und fachbezogen verteidigen.","ermöglichen durch ihr Sozialverhalten bei der Bearbeitung in Kleingruppen zielgerichtete Bearbeitungsprozesse."],
+  m:["können Problemstellungen des Grundbaus und des Spezialtiefbaus strukturieren, systematisieren und auf dieser Grundlage verschiedene Lösungsmöglichkeiten vergleichen und bewerten.","sind in der Lage, die mit den Verfahren verbundenen Umweltgefährdungen einzuschätzen, auf ähnliche Situationen zu übertragen und sind sich der Verantwortung im Umgang mit den Schutzgütern Boden und Grundwasser bewusst."],
+  i:["Methoden und Berechnungsverfahren zum Bauen im Grundwasser und im offenen Wasser","Berechnungsverfahren und Modelle zur Erfassung der Interaktionen zwischen Bauwerken und Baugrund","Berechnung und Bemessung von Pfählen und Pfahlsystemen bei grundbauspezifischen Einwirkungen","Herstellverfahren des Spezialtiefbaus (Anker, Pfähle, Spundwände, Verfahren zur Baugrundverbesserung, Injektionen, Baugrundvereisung), Gerätetechnik und Einsatzbereiche","Entwurf und Bemessung von Unterfangungen"],
+  l:["Schmidt, H.-H., Buchmaier, R., Vogt-Breyer, C. (2023): „Grundlagen der Geotechnik“, Springer.","Ziegler, M. (2012): „Geotechnische Nachweise nach EC 7 und DIN 1054“, Ernst & Sohn.","Möller, G. (2017): „Geotechnik“, Ernst & Sohn.","Kuntsche, K., Richter, S. (2021): „Geotechnik“ Springer Vieweg.","Grundbautaschenbuch (2018), Teil 1 bis 3, Ernst & Sohn.","Empfehlungen des Arbeitskreises „Baugruben“ (EAB) (2021), Ernst & Sohn.","Empfehlungen des Arbeitsausschusses „Ufereinfassungen“, Häfen und Wasserstraßen (EAU) (2020), Ernst & Sohn."]}
+ ]},
+
+{id:"tunnelbau-1",n:"Tunnelbau 1",v:"Prof. Dr. Paul Gehwolf",cp:5,sws:4,wl:150,pr:60,ss:90,ang:"so",vz:1,tz:3,typ:"Pflicht",dauer:"1 Semester",
+ kurz:"Klausur 90 Min. + Studienarbeit",
+ ziele:["können anhand von Darstellungen und Erläuterungen die unterschiedlichen Verfahren und Methoden des Tunnelbaus verstehen.","können die Anwendungsbereiche für die Tunnelbauverfahren anwenden.","können die Mess- und Beobachtungsmethoden und die zur Verfügung stehenden Messgeräte im Grundbau und Tunnelbau verstehen und anwenden."],
+ vor:"keine",verw:"keine",vl:"Bauverfahren im Tunnelbau: Referat",
+ pl:["Bauverfahren im Tunnelbau: Benotete schriftliche Studienarbeit","Bauverfahren im Tunnelbau + Mess- und Beobachtungsmethoden Grundbau und Tunnelbau: Gemeinsame Klausur 90 Min."],end:["Klausur: 80 %","Benotete schriftliche Studienarbeit: 20 %"],sonst:"keine",upd:"24.10.2024",
+ lv:[
+ {n:"Bauverfahren im Tunnelbau",form:"Vorlesung, Übung",cp:3,sws:2,sem:"1 VZ, 3 TZ",doz:"Prof. Dr.-Ing. Paul Gehwolf",
+  f:["haben ein vertieftes Verständnis der Verfahren und Methoden des Tunnelbaus.","können für vorgegebene Baugrundverhältnisse und Aufgabenstellungen das geeignete Vortriebsverfahren auch unter schwierigen Verhältnissen auswählen.","verstehen die Besonderheiten eines Vortriebsverfahrens bezüglich Geologie und Hydrologie."],
+  u:TB_U,m:TB_M,
+  i:[{t:"Tunnelbauweisen",i:["konventioneller Vortrieb","maschineller Vortrieb","Offene Bauweise"]},"Vortriebs- und Sicherungsverfahren mit Gegenüberstellung","Mögliche Abbildung in Bauverträgen",{t:"Vertragsgestaltung bei Tunnelbaumaßnahmen",i:["Vertragsformen, Leistungsverzeichnis und Vorbemerkungen","Gebirgsklassifizierung, Vortriebsklassifizierung","Abrechnung der Tunnelbauleistungen"]},"Analyse von Tunnelbauprojekten"],
+  l:["Tunnelbau im Sprengvortrieb von B. Maidl; Springer-Verlag, Berlin 1997; ISBN 978-3-642-64526-6","Der Felsbau – Tunnelbau von Leopold Müller – Salzburg, Enke Verlag Stuttgart 1978, ISBN 3 432 84031-4","Maschineller Tunnelbau im Schildvortrieb von B. Maidl, M. Herrenknecht, U. Maidl und G. Wehrmayer; Verlag Ernst & Sohn Berlin 2011; ISBN 978-3-433-02948-0","Empfehlung zur Auswahl von Tunnelbohrmaschinen; GbR Veröffentlichungen Unterirdisches Bauen, Hamburg 2023","Empfehlungen für den Entwurf, die Herstellung und den Einbau von Tübbingringen; GbR Veröffentlichungen Unterirdisches Bauen, Hamburg 2024"]},
+ {n:"Mess- und Beobachtungsmethoden Grundbau und Tunnelbau",form:"Vorlesung, Labor",cp:2,sws:2,sem:"1 VZ, 3 TZ",doz:"Prof. Dr. Paul Gehwolf",
+  f:["können die Erfordernisse von Messungen und Kontrollen bei Grund- und Tunnelbaumaßnahmen (Beobachtungsmethode) verstehen und umsetzen.","kennen die verschiedenen Mess- und Beobachtungsmethoden im Grund- und Tunnelbau und können sie anwenden.","kennen die Grundlagen der verschiedenen Messtechniken.","kennen die verschiedenen Mess- und Beobachtungsverfahren bei Grund- und Tunnelbaumaßnahmen anhand beispielhafter Bauprojekte und können sie bei vergleichbaren Projekten anwenden."],
+  u:TB_U,m:TB_M,
+  i:[{t:"Grundlagen",i:["Allgemeine Grundlagen der Mess- und Beobachtungstechnik","Notwendigkeit von Messungen","Arten der Messungen (Verformungsmessungen, Kraft-/Spannungsmessungen, Grundwassermessungen)"]},"Geodätische Vermessung","Messungen an betroffenen Gebäuden (Beweissicherungsverfahren)","Geodätische Messungen, photogrammetrische Methoden","Hinweise zur Messung von Grundwasserbewegungen","Aufstellen von Messprogrammen (Messquerschnitte)","Temperaturmessungen bei Vereisungen","Vortriebsvermessung im Tunnelbau","Entwurf eines Messkonzeptes ausgewählte Grundbauprojekte","Ausarbeiten der Messverfahren, Beschreibung der Messsysteme und des Ablaufs der Messungen"],
+  l:["Produktinformationen der Fa. Glötzl, Gesellschaft für Baumesstechnik mbH, 76287 Rheinstetten, www.gloetzl.de","Geotechnische Messgeräte und Feldversuche im Fels von Edwin Fecker, Enke Verlag Stuttgart, 1997; ISBN 3 432 29911 7","Vortriebsvermessung; F. Grübl. Taschenbuch für den Tunnelbau 1994 Verlag Glückauf GmbH, Essen","Geotechnical Monitoring in Conventional Tunnelling; GbR Österreichische Gesellschaft für Geomechanik","Empfehlungen des Arbeitskreises „Geomesstechnik“; Deutsche Gesellschaft für Geotechnik e.V.; 2022"]}
+ ]},
+
+{id:"tunnelbau-2",n:"Tunnelbau 2",v:"Prof. Dr. Paul Gehwolf",cp:6,sws:6,wl:180,pr:90,ss:90,ang:"wi",vz:2,tz:4,typ:"Pflicht",dauer:"1 Semester",
+ kurz:"Klausur 120 Min.",
+ ziele:["kennen die Anwendungsbereiche für die Sonderbauverfahren (u.a. „Baugrundvereisung“, „Druckluftvortriebe“) und können sie anwenden.","erlangen detaillierte Kenntnisse von Tunnelvortriebsmaschinen und deren Funktionsweise.","kennen die Besonderheiten von Baumaschinen im konventionellen Tunnelbau.","können den Baubetrieb im konventionellen Tunnelbau selbstständig planen."],
+ vor:"keine",verw:"keine",vl:"Sonderbauverfahren im Tunnelbau: Referat, Studienarbeit",pl:"Klausur 120 Min.",end:"Endnote der Klausur",sonst:"keine",upd:"15.11.2019",
+ lv:[
+ {n:"Sonderbauverfahren im Tunnelbau",form:"Vorlesung, Übung",cp:2,sws:2,sem:"2 VZ, 4 TZ",doz:"Prof. Dr.-Ing. Paul Gehwolf",
+  f:["kennen die besonderen Verfahren und Methoden des Bauens unter Tage.",{t:"kennen die speziellen Bauverfahren im unterirdischen Hohlraumbau:",i:["Druckluftvortrieb","Vereisung"]},"kennen die Methoden zur Erneuerung von bestehenden Tunneln.","sind in der Lage, ausgeführte Tunnelbaumaßnahmen zu analysieren."],
+  u:TB_U,m:TB_M,
+  i:[{t:"Besondere Vortriebs- und Sicherungsverfahren",i:["u.a. Schachtbau"]},{t:"Bauhilfsmaßnahmen",i:["Besonderheiten der Druckluftwasserhaltung","Baugrundverbesserungen durch Injektionen","Vereisungstechnik"]},"Tunnelerneuerung"],
+  l:["Geotechnik – Tunnelbau und Tunnelmechanik; Dimitrios Kolymbas; 2012","Handbook of Tunnelengineering I+II; Bernhard Maidl","Bauverfahren und Baubetrieb des Tunnelbaus; Gerhard Girmscheid"]},
+ {n:"Tunnelbohrmaschinen",form:"Vorlesung, Übung",cp:2,sws:2,sem:"2 VZ, 4 TZ",doz:"Dr.-Ing. Karin Bäppler, Dr.-Ing. Gabriel Lehmann",
+  f:["kennen die Wirkungsweise und Funktionen von Tunnelbohrmaschinen (Mikrotunnelling bis Großvortriebsmaschinen).","haben Kenntnisse über Einsatzbereiche und geotechnische Einsatzgrenzen der unterschiedlichen Maschinentypen.","kennen die Maschinenkomponenten im maschinellen Tunnelvortrieb.","können Leistungsermittlungen bei Tunnelbohrmaschinen selbstständig durchführen.","sind in der Lage, baubetriebliche Erfordernisse beim Maschinenvortrieb zu erkennen und selbstständig zu planen."],
+  u:TB_U,m:TB_M,
+  i:[{t:"Geräte und Anlagen im maschinellen Tunnelbau",i:["Definition der Tunnelvortriebsmaschinen gem. DAUB","Geotechnische Grundlagen für den maschinellen Tunnelvortrieb"]},{t:"Vortriebstechnologien und ihre maschinentechnischen Komponenten",i:["Erddruckschilde (EPB) (mit allen Komponenten)","Schilde mit flüssigkeitsgestützter Ortsbrust (Hydroschilde)","Hartgesteinstechnologie","Teilschnittmaschinen","Mikromaschinen (Rohrvorpressung)"]},"Nachläuferkonzepte und logistische Systeme","Separations- und Bentonittechnologie"],
+  l:["Maschineller Tunnelbau im Schildvortrieb von B. Maidl, M. Herrenknecht, U. Maidl und G. Wehrmayer; Verlag Ernst & Sohn Berlin 2011; ISBN 978-3-433-02948-0","Schildvortrieb mit Tübbingausbau; GbR Veröffentlichungen Unterirdisches Bauen, Hamburg 2009; ISBN 978-3-00-025435-2","Produktinformationen der Fa. Herrenknecht AG, 76287 Schwanau-Allmannsweiher, www.herrenknecht.de und anderer Baumaschinenhersteller","Schildvortrieb im Tunnel und Stollenbau. G. Philipp, W. Schütz. Taschenbuch für den Tunnelbau 1986 und 1987 Verlag Glückauf GmbH, Essen"]},
+ {n:"Baumaschinen und Baubetrieb im konventionellen Tunnelbau",form:"Vorlesung, Übung",cp:2,sws:2,sem:"2 VZ, 4 TZ",doz:"Prof. Dr. Paul Gehwolf",
+  f:["haben vertiefte Kenntnisse über Baumaschinen und -geräte, die im konventionellen Tunnelbau eingesetzt werden (Sprengvortrieb, Fräs- und Baggervortrieb, Lade- und Transportgeräte, Sicherung).","haben vertiefte Kenntnisse zur Herstellung des Tunnelrohbaus (Innenschale).","kennen die Einsatzbereiche und die Kenndaten der unterschiedlichen Baugeräte anhand der Baugeräteliste (BGL) und können die Baugeräteliste anwenden.","können Leistungsermittlungen von Tunnelbaumaschinen durchführen."],
+  u:TB_U,m:TB_M,
+  i:[{t:"Geräte und Anlagen im konventionellen Tunnelbau",i:["Geräte für den Tunnelausbruch","Schutter- und Transportgeräte","Geräte für die Sicherung"]},"Fördertechnik (Bandanlagen, Gleisbetrieb, gleisloser Betrieb)","Geräte zur Bewetterung"],
+  l:["Tunnelbau im Sprengvortrieb; Bernhard Maidl","Bauverfahren und Baubetrieb des Tunnelbaus; Gerhard Girmscheid","Leistungsermittlungshandbuch für Baumaschinen und Bauprozesse; Gerhard Girmscheid","Produktinformationen verschiedener Baumaschinenhersteller (CAT, Liebherr, Zeppelin)","Baugeräteliste (BGL)"]}
+ ]},
+
+{id:"wirtschaft-recht-management",n:"Wirtschaft, Recht und Management",v:"Prof. Dr.-Ing. Hans-Peter Günther",cp:6,sws:6,wl:180,pr:90,ss:90,ang:"so",vz:1,tz:1,typ:"Pflicht",dauer:"1 Semester",
+ kurz:"Klausur 180 Min.",
+ ziele:["sollen die Grundlagen des öffentlichen und privaten Baurechtes sowie des Unternehmens- und Vertragsrechtes verstehen.","sollen die wesentlichen Bestandteile von Unternehmensgesellschaften und Arbeitsgemeinschaften vermittelt bekommen.","können die Aufgaben des Projektmanagements für Planungsprojekte des konstruktiven Ingenieurbaus und des Grundbau/Tunnelbaus anhand von theoretischen Herleitungen und Ausführungsbeispielen erlernen und anwenden.","erfahren in der Unternehmensführung, wie ein Ingenieurbüro und ein Bauunternehmen aufgebaut und geführt werden und erhalten Einblick in die Kalkulation eines Auftrages. Dazu wird die Personal- und Budgetführung dargestellt. Anhand von Beispielen wird die Organisation und Führung einer Arbeitsgemeinschaft aufgezeigt."],
+ vor:"keine",verw:["Master Konstruktiver Ingenieurbau:","Lehrveranstaltung „Öffentliches Baurecht“","Lehrveranstaltung „Privates Baurecht, Unternehmens- und Vertragsrecht“","Lehrveranstaltung „Projektmanagement und Unternehmensführung“"],vl:"keine",pl:"Klausur 180 Min.",end:"Endnote der Klausur",sonst:"keine",upd:"12.12.2024",
+ lv:[
+ {n:"Öffentliches Baurecht",form:"Vorlesung",cp:1,sws:1,sem:"1 VZ, 1 TZ",doz:"Dr.-Jur. Hanspeter Benz",
+  f:["verstehen die Grundlagen des öffentlichen Baurechts und der Verfahrensabläufe bei der Bauleitplanung, insbesondere Bauplanungsrecht und Bauordnungsrecht."],
+  u:WR_U,m:WR_M,
+  i:["Standort des öffentlichen Baurechts im Rechtssystem",{t:"Bauplanungsrecht",i:["Allgemeines","Flächennutzungsplan","Bebauungsplan","Sicherung der Bauleitplanung","Zulässigkeit von Bauvorhaben (planungsrechtlich)","Erschließung und Erschließungsbeiträge","Planfeststellung"]},{t:"Bauordnungsrecht",i:["Allgemeines","Grundlagen und Anwendungsfälle der LBO-BW","Baurechtliche Vorhaben, Verfahrensarten","Arten von Baugenehmigungen","sonstige baurechtliche Verfügungen","Baulasten"]}],
+  l:["Baugesetzbuch mit Verordnung über Grundsätze für die Ermittlung der Verkehrswerte von Grundstücken, Baunutzungsverordnung, Planzeichenverordnung, Raumordnungsgesetz, Raumordnungsverordnung, 42. Auflage, Beck-Texte im dtv","Hauth, 2011: Vom Bauleitplan zur Baugenehmigung, Bauplanungsrecht, Bauordnungsrecht, Baunachbarrecht, 10. Auflage, Beck Verlag","Aktuelle Fassungen der LBO","Stollmann, 2010: Öffentliches Baurecht, 7. Auflage, Beck Verlag"]},
+ {n:"Privates Baurecht, Unternehmens- und Vertragsrecht",form:"Vorlesung",cp:2,sws:2,sem:"1 VZ, 1 TZ",doz:"Dr.-Jur. Hanspeter Benz",
+  f:["sollen die Grundlagen des privaten Baurechts erfahren und verstehen.","sollen die Kenntnisse zu den wesentlichen Bestandteilen von Ingenieur- und Bauverträgen erhalten.","sollen die Grundlagen des Unternehmens- und Vertragsrechts erfahren und verstehen.","sollen die Kenntnisse zu den wesentlichen Bestandteilen von Unternehmensgesellschaften und Arbeitsgemeinschaften erhalten."],
+  u:WR_U,m:WR_M,
+  i:["Privates Baurecht, wesentliche Bestandteile von Ingenieur- und Bauverträgen, insbesondere ingenieur- und bauvertragliche Vorschriften aus den einschlägigen Rechts- und Regelwerken und deren Anwendung an einfachen Beispielen.","Wesentliche Bestandteile von Unternehmensgesellschaften und Arbeitsgemeinschaften, Unternehmens- und Vertragsrecht."],
+  l:["Vygen, Jousson; 2011: Bauvertragsrecht nach VOB und BGB, 5. Auflage, Werner, Neuwied Verlag","Ingenstau, Korbion, 2009: VOB Teile A und B – Kommentar, 17. Auflage, Werner Verlag","Wirth, Pfisterer, Schmidt, 2011: Privates Baurecht praxisnah, Vieweg Teubner Verlag","Oberhausen, 2010: Praxisleitfaden Privates Baurecht, Grundlagen, Vertragsarten, Unternehmereinsatzformen, Beck Juristischer Verlag"]},
+ {n:"Projektmanagement und Unternehmensführung",form:"Vorlesung",cp:3,sws:3,sem:"1 VZ, 1 TZ",doz:"Prof. Dr.-Ing. Dipl.-Kfm. Thomas Benz",
+  f:[{t:"Teil Projektmanagement",i:["können die Anforderungen im Projektmanagement im Hinblick auf die praktische Anwendung auf Planungsprojekte des Konstruktiven Ingenieurbaus/Grund- und Tunnelbau verstehen und in der Praxis anwenden.","können komplexe Zusammenhänge der Steuerung eines Bauprojektes erklären und Zusammenhänge zwischen Planung und Ausführung herstellen.","sind hinsichtlich der sozio-dynamischen Prozesse in Projektgruppen sensibilisiert und können sich Klarheit über die notwendigen persönlichen Kompetenzen eines Projektmanagers verschaffen.","sind in der Lage, neue Problemlösungen im Fachgebiet des Projektmanagements zu erarbeiten und dabei auch Forschungsergebnisse einarbeiten."]},
+     {t:"Teil Unternehmensführung",i:["können verstehen, wie Ingenieurbüros, Bauunternehmen und Arbeitsgemeinschaften als Unternehmen normativ, strategisch und operativ geführt werden.","können Honorarangebote für Ingenieurleistungen nach HOAI erstellen.","wissen, wie in Bauunternehmen und Ingenieurbüros die Budget- und Stundenplanung auf Projekt- und Unternehmensebene erfolgt.","verstehen die Notwendigkeit von Controlling-Prozessen.","kennen die verschiedenen Organisations- und Rechtsformen für Bauunternehmen und Ingenieurbüros.","lernen mit Hilfe von Kennzahlen aus dem Jahresabschluss (Bilanz und GuV) die wirtschaftliche Qualität eines Unternehmens zu beurteilen.","kennen QM-Systeme, um Prozesse der allgemeinen Unternehmensführung zu standardisieren."]}],
+  u:[{t:"Projektmanagement",i:["können sich in neue Themenfelder des Projektmanagements einarbeiten, bislang unbekanntes Wissen aneignen sowie weiterführende Lernprozesse eigenständig gestalten.","können relevante Literatur zum PM effizient recherchieren und auswerten.","können sich kritisch mit wissenschaftlichen Texten zum Projektmanagement auseinandersetzen.","können auf Basis relevanter Informationen Position beziehen und Entscheidungen treffen.","sind in der Lage, sich über alternative, theoretisch begründbare Projektmanagementmethoden auszutauschen.","sind in der Lage, sowohl selbstständig als auch gemeinsam in Projektteams zu agieren."]},
+     {t:"Unternehmensführung",i:["können relevante Literatur zur Unternehmensführung effizient recherchieren und sich kritisch mit wissenschaftlichen Texten auseinandersetzen.","können auf Basis relevanter Informationen zu verschiedenen Sichtweisen der Unternehmensführung Positionen beziehen und Entscheidungen treffen.","sind in der Lage, sich über alternative, theoretisch begründbare Problemlösungen der Unternehmensleitung auszutauschen.","sind in der Lage, sowohl selbstständig als auch im Team zu agieren und Aufgaben in der Unternehmensführung auszuüben.","können das eigene (berufliche) Entscheiden und Handeln in der Geschäftsleitung unter ethisch-moralischen Gesichtspunkten hinterfragen.","sind in der Lage, für Stabilität in den Prozessen auf Projekt- und Unternehmensebene zu sorgen."]}],
+  m:[{t:"Projektmanagement",i:["können auch in neuen/unvertrauten Situationen mit den Methoden des PM ihr Wissen anwenden und erwerben die Kompetenz, Probleme im jeweiligen Fachgebiet zu lösen.","können mit komplexen Aufgabenstellungen umgehen und Entscheidungen selbstständig fällen.","können sich selbständig Wissen und Können im PM aneignen.","können mit Hilfe der Takt- und Last Planner Methode Projektmanagementaufgaben bewältigen."]},
+     {t:"Unternehmensführung",i:["können mit hoher Komplexität umgehen und Entscheidungen im Rahmen der Unternehmensführung mit Hilfe des erlernten Wissens selbständig fällen.","können sich selbständig Wissen und Können in der Unternehmensführung aneignen sowie selbständig forschungs- oder anwendungsorientierte Projekte durchführen.","können wissenschaftliche Erkenntnisse in der Unternehmensführung selbständig und kritisch analysieren.","können Kennzahlen aus dem Jahresabschluss bilden und beurteilen.","können QM-Systeme aufbauen und in Unternehmen einführen.","sind in der Lage, die Wirtschaftlichkeit des Unternehmens mit Controlling-Prozessen festzustellen."]}],
+  i:[{t:"Projektmanagement",i:["Rückblick auf die Grundlagen des Projektmanagements","Grundlagen Lean-Management: Herkunft, Historie, Prinzipien, Abgrenzung zum traditionellen Projektmanagement, Vorteile, Nachteile, Beispiele","praktische Anwendung von Lean-Managementmethoden und -verfahren für komplexe Planungsprojekte des Konstruktiven Ingenieurbaus","Kollaborative Zusammenarbeit aller an Planung und Bau Beteiligten","Eignung verschiedener PM-Methoden für unterschiedliche Aufgabenstellungen"]},
+     {t:"Unternehmensführung",i:["Grundlagen normativer, strategischer und operativer Unternehmensführung","Rechtsformen: Ingenieurbüro, Bauunternehmen und Arbeitsgemeinschaften","Bilanzkennzahlen: Herleitung, Inhalt und Mittel der Unternehmenssteuerung","Honorarkalkulation für Ingenieurleistungen: HOAI 2021","Budgetstunden und Personalführung in einem Ingenieurbüro","Unternehmensstrategien und Budgetplanung","QM-Systeme für die Unternehmensführung","Kaufmännische Unternehmens- und Projektleitung","Arbeitsgemeinschaften"]}],
+  l:[{t:"Projektmanagement",i:["Fiedler, 2017: Lean Construction, Springer Gabler Verlag","Kochendörfer, Liebchen, Viering, 2021: Bau-Projekt-Management, 6. Auflage, Vieweg+Teubner Verlag","Sommer, 2016: Projektmanagement im Hochbau: mit BIM und Lean Management. 4. Auflage, Springer Vieweg Verlag, Berlin"]},
+     {t:"Unternehmensführung",i:["Vorlesungsmanuskript","Hungenberg, Wulf, 2021: Grundlagen der Unternehmensführung, 6. Auflage, Springer Gabler Verlag, Berlin","Berner, Kochendörfer, Schach, 2022: Grundlagen der Baubetriebslehre 1-3 (Baubetriebswirtschaft), 3. Auflage, Springer Vieweg Verlag","Saalbach, Viering, Zanner, 2023: Vergütung, Nachträge und Abrechnung von Ansprüchen – Entscheidungshilfen Auftraggeber, Planer und Bauunternehmen, Springer Vieweg Verlag","Siemon, Averhus, 2023: Die HOAI 2021 verstehen und richtig anwenden, 5. Auflage, Springer Vieweg Verlag","Göbel, Marhold, Benz, Weng, 2019, QM-Fibel, 3. Auflage, Herausgeber: Qualitätsverbund Planer am Bau","HOAI 2021 und AHO-Hefte"]}]}
+ ]},
+
+{id:"projekt-1",n:"Projekt 1",v:"Prof. Dr.-Ing. Thomas Benz (Geo)",cp:6,sws:4,wl:180,pr:60,ss:120,ang:"wi",vz:2,tz:4,typ:"Pflicht",dauer:"1 Semester",
+ kurz:"Projektarbeit mit Kolloquium / Referat",
+ ziele:["können interdisziplinär arbeiten, indem sie betreut eine umfassende und themenübergreifende Projektarbeit bearbeiten.","können ihre Kenntnisse zur praktischen Lösung anspruchsvoller Aufgaben der Geotechnik anwenden.","können komplexe Gegebenheiten berücksichtigen, Varianten erarbeiten und diese in technischer und wirtschaftlicher Hinsicht beurteilen.","haben die Fähigkeit, Abläufe und Informationsflüsse zu strukturieren.","entwickeln soziale Kompetenzen für Führungsaufgaben."],
+ vor:"keine",verw:"keine",vl:"Schein",pl:"Benotete Projektarbeit mit Kolloquium / Referat",end:"Endnote Projektarbeit mit Kolloquium / Referat",
+ sonst:[PRJ_TEAM+" Das Projekt 1 erstreckt sich mit i.d.R. einem Kontakttermin pro Woche über das gesamte 2. Semester. Die Anzahl der Kontakttermine hängt von der Aufgabenstellung ab. Die Kontakttermine dienen zur Diskussion der erarbeiteten Lösungsansätze und zur Koordination bzw. Organisation der Projektarbeit. Das Projekt kann auch im Rahmen einer Exkursion erarbeitet werden. Etwa 1–2 Wochen vor Vorlesungsende präsentieren die Studierenden ihre Endergebnisse und geben einen entsprechenden schriftlichen Bericht ab."],upd:"15.12.2024",
+ lv:[
+ {n:"Projektarbeit 1",form:"Seminar, Übung",cp:5,sws:3,sem:"2 VZ, 4 TZ",doz:PRJ_DOZ,f:PRJ_F,u:PRJ_U,m:PRJ_M,i:PRJ_I,l:["Abhängig vom Thema und der Aufgabenstellung der Projektarbeit, siehe auch Modulbeschreibung zu Grundbau mit Spezialtiefbau und Planen und Entwerfen in der Geotechnik"]},
+ {n:"BIM – Fachmodell Baugrund",form:"Seminar, Übung",cp:1,sws:1,sem:"2 VZ, 4 TZ",doz:"Prof. Dr.-Ing. Carola Vogt-Breyer, Prof. Dr.-Ing. Thomas Benz (Geo)",
+  f:["können beispielhaft Auftraggeberinformationsanforderungen (AIA) für die Erstellung des Fachmodells Baugrund aufstellen.","können notwendige Fachdaten zur Bildung des Fachmodells Baugrund benennen und diese nach Art und Zeitpunkt der Erhebung (Bestand, Planung, Auswertung durch Fachautor, Informationen aus Bauprozessen, …) einordnen.","können die empfohlene Datenstruktur des Fachmodells Baugrund erläutern.","können Entwicklungsstufen des Fachmodells Baugrund benennen und erklären, welche Fachdaten das Modell in verschiedenen Entwicklungsstufen enthalten soll.","können die Rollen der Sachverständigen für Geotechnik in BIM-Projekten beschreiben.","können die Bedeutung von Anwendungsfällen für die Erstellung des Fachmodells Baugrund erklären.","können ein digitales Baugrundmodell mit der Software Leapfrog Works erstellen."],
+  u:["können eigene Wissenslücken erkennen und schließen, können relevante Literatur effizient recherchieren und können sich kritisch mit wissenschaftlichen Texten auseinandersetzen.","sind in der Lage, fachbezogen zu argumentieren und sich fachbezogen auszutauschen.","sind in der Lage, eigene Schlussfolgerungen auf aktuellem Stand von Forschung und Anwendung zu vermitteln und sich fachbezogen auf wissenschaftlichem Niveau auszutauschen."],
+  m:["sind in der Lage, BIM-Prozesse aus der Rolle der Sachverständigen für Geotechnik aktiv zu begleiten.","können mit hoher Komplexität umgehen und Entscheidungen selbständig fällen.","können neues Wissen in größere Kontexte einordnen."],
+  i:["Begriffsdefinitionen","Einordnung Fachmodell Baugrund im BIM-Prozess","Fachdaten zur Bildung des Fachmodells Baugrund","Entwicklungsstufen und Attribuierung des Fachmodells Baugrund","Rollenverteilung bei BIM-Projekten; Organisationsstruktur","Erstellung eines digitalen Baugrundmodells (Leapfrog Works Workshop)"],
+  l:["Molzahn, M.; Bauer, J.; Henke, S.; Tilger, K. (2021) Das Fachmodell Baugrund – Empfehlungen des Arbeitskreises 2.14 der DGGT „Digitalisierung in der Geotechnik“. geotechnik 44, H. 1, S. 41–51. https://doi.org/10.1002/gete.202000040","Molzahn, M.; Bauer, J.; Henke, S.; Tilger, K. (2021) Entwicklungsstufen und Attribuierung des Fachmodells Baugrund – Empfehlungen Nr. 2 des Arbeitskreises 2.14 der DGGT „Digitalisierung in der Geotechnik“. geotechnik 44, H. 3, S. 209–218. https://doi.org/10.1002/gete.202100024","Molzahn, M.; Bauer, J.; Henke, S.; Tilger, K. (2022) Anwendungsfälle des Fachmodells Baugrund – Empfehlung Nr. 3 des Arbeitskreises 2.14 der DGGT „Digitalisierung in der Geotechnik“. geotechnik 45, H. 2, S. 111–116. https://doi.org/10.1002/gete.202100026","Bauer, J.; Henke, S.; Klügel, S.; Molzahn, M.; Tilger, K. (2023) Rollenverteilung bei Erstellung, Fortschreibung und Nutzung des Fachmodells Baugrund – Empfehlung Nr. 4 des Arbeitskreises 2.14 der DGGT „Digitalisierung in der Geotechnik“. geotechnik 46, H. 2, S. 128–138. https://doi.org/10.1002/gete.202300006","Deutscher Ausschuss für unterirdisches Bauen e. V. (DAUB): Empfehlung Digitales Planen, Bauen und Betreiben von Untertagebauten, Modellanforderungen – Teil 2, Informationsmanagement, Ergänzung zur DAUB-Empfehlung BIM im Untertagebau","19650-1:2019-08 (2019) Organisation und Digitalisierung von Informationen zu Bauwerken und Ingenieurleistungen, einschließlich Bauwerksinformationsmodellierung (BIM) – Informationsmanagement mit BIM – Teil 1: Begriffe und Grundsätze (ISO 19650-1:2018). Berlin: Beuth."]}
+ ]},
+
+{id:"projekt-2",n:"Projekt 2",v:"Prof. Dr.-Ing. Thomas Benz (Geo)",cp:8,sws:6,wl:240,pr:90,ss:150,ang:"both",vz:3,tz:5,typ:"Pflicht",dauer:"1 Semester",
+ kurz:"Projektarbeit mit Kolloquium + Wahlpflichtfach",
+ ziele:["sollen innerhalb eines Projektteams fächerübergreifend ein komplexes Projekt bearbeiten.","sollen innerhalb eines Projektteams lernen, sich zu organisieren und zu koordinieren, um ein strukturiertes und methodisches Erarbeiten der Projektziele zu erreichen.","sollen das Arbeiten im Team und Zeitmanagement einüben.","sollen ihre Fachkompetenz in einem Fach ihrer Wahl vertiefen. Dabei setzen sie sich bei der Festlegung des Wahlpflichtfachs mit ihren Berufszielen auseinander.","sollen beim Geotechnikseminar aktuelle Ausführungsprojekte von externen Vertretern aus der Bauwirtschaft erfahren und anhand dargestellter Beispiele, insbesondere bei Großprojekten im Geotechnik- und Tunnelbau, lernen, wie auf Schwierigkeiten reagiert werden kann."],
+ vor:"keine",verw:"keine",vl:"Schein",pl:["Projektarbeit 2: benotete Projektarbeit mit Kolloquium / Referat","Wahlpflichtfach: individuell"],end:"Endnote aus Projektarbeit 2 und Wahlpflichtfach",
+ sonst:["Projektbearbeitung: "+PRJ_TEAM+" Das Projekt 2 erstreckt sich mit i. M. einem Kontakttermin pro Woche über das gesamte 3. (TZ 5.) Semester. Die Kontakttermine dienen zur Diskussion der erarbeiteten Lösungsansätze und zur Koordination bzw. Organisation der Projektarbeit. Etwa 1–2 Wochen vor Vorlesungsende präsentieren die Studierenden ihre Endergebnisse und geben einen entsprechenden schriftlichen Bericht ab.","Wahlpflichtfach: Der Prüfungsausschuss entscheidet semesterweise über Themen, Umfang und Art der Prüfung.","Geotechnikseminar: In Zusammenarbeit mit der Universität Stuttgart werden durch führende Vertreter der Bauwirtschaft ausgeführte Projekte dargestellt und detailliert erläutert."],upd:"15.12.2024",
+ lv:[
+ {n:"Projektarbeit 2",form:"Seminar, Übung",cp:5,sws:3,sem:"3 VZ, 5 TZ",doz:PRJ_DOZ,f:PRJ_F,u:PRJ_U,m:PRJ_M,i:PRJ_I,l:["Abhängig vom Thema und der Aufgabenstellung der Projektarbeit"]},
+ {n:"Wahlpflichtfach",form:"Vorlesung",cp:2,sws:2,sem:"3 VZ, 5 TZ",doz:"individuell",
+  f:["können Einblicke gewinnen in ein weiteres Aufgabengebiet ihrer Wahl und Neigung und damit ihren Blickwinkel vergrößern.","setzen sich bei der Auswahl des Wahlpflichtfaches nochmals mit ihren Berufszielen auseinander."],
+  u:["können ihre Fachkompetenz vertiefen und insbesondere auch ihre Teamfähigkeit verbessern."],m:["individuell"],i:["individuell"],l:["individuell"]},
+ {n:"Geotechnik-Seminar",form:"Seminar",cp:1,sws:1,sem:"3 VZ, 5 TZ",doz:"Prof. Dr.-Ing. Carola Vogt-Breyer, Prof. Dr.-Ing. Thomas Benz, Prof. Dr. Paul Gehwolf, Vertreter der Bauwirtschaft",
+  f:["sollen aus den dargestellten Projekten aktuelle Baumaßnahmen verstehen und dort gemachte Erfahrungen verinnerlichen.","sollen eine Zusammenfassung erarbeiten.","sollen Rückschlüsse und Verbesserungsmöglichkeiten erarbeiten.","sollen ihre Ergebnisse in Kurzvorträgen darstellen."],
+  u:["können Anforderungen und Selbstverständnis der eigenen fachlichen und beruflichen Rolle reflektieren und die Auswirkungen ihres beruflichen Handelns für Natur und Gesellschaft abschätzen.","sind in der Lage, sich über alternative, theoretisch begründbare Problemlösungen auszutauschen."],
+  m:["können wechselseitige Bezüge zwischen Wissen und dessen (praktischer) Anwendung herstellen."],
+  i:["Aufzeigen von aktuellen in- und ausländischen Projekten aus dem Grund- und Tunnelbau"],l:[]}
+ ]},
+
+{id:"master-thesis",n:"Master-Thesis",v:"Prof. Dr.-Ing. Thomas Benz (Geo)",cp:22,sws:0,wl:660,pr:0,ss:660,ang:"both",vz:3,tz:5,typ:"Pflicht",dauer:"1 Semester",
+ kurz:"Master-Thesis + Referat (20 Min.)",
+ ziele:["können innerhalb einer vorgegebenen Frist ein anspruchsvolles Problem aus dem Themenbereich des Studiengangs unter Berücksichtigung und Anwendung aktueller Methoden der Geotechnik nach wissenschaftlichen Kriterien bearbeiten. Dabei wenden sie die im Masterstudium erworbenen Fach- und Methodenkompetenzen zielgerichtet an.","können in einem abschließenden hochschulöffentlichen Kolloquium die Kernthesen und Ausarbeitungen ihrer Masterarbeit den unmittelbar Beteiligten und Interessierten vorstellen und deren Inhalte verteidigen."],
+ vor:"keine",verw:"keine",vl:"keine",pl:"Master-Thesis, Referat (20 Min.)",end:["Schriftliche Ausarbeitung 70 %","Präsentation 30 %"],
+ sonst:["Die Ausgabe des Themas erfolgt durch einen Professor oder Lehrbeauftragten des Studiengangs (Erstbetreuer/in). Die Studierenden können Themenwünsche äußern. Ein Anspruch auf Berücksichtigung der Themenwünsche besteht nicht.","Betreut werden die Studierenden von zwei Betreuer/innen, wobei der Erstbetreuende immer Professor oder Professorin des Studienganges ist, der Zweitbetreuende von einer anderen Hochschule, Forschungseinrichtung oder der Industrie sein kann. Die Betreuer/innen stehen während der gesamten Bearbeitungszeit beratend zur Verfügung.","Für die Bearbeitung stehen im Vollzeitstudiengang 4 Monate Bearbeitungszeit, im Teilzeitstudiengang 6 Monate zur Verfügung."],upd:"15.12.2024",
+ lv:[
+ {n:"Master-Thesis",form:"Seminar",cp:22,sws:0,sem:"3 VZ, 5 TZ",doz:"Alle Dozenten des Masterstudiengangs Geotechnik/Tunnelbau",
+  f:["können eine geotechnische Aufgabenstellung erfassen und diese im vorgegebenen Zeitrahmen strukturiert abarbeiten.","können ihre Arbeitshypothesen verifizieren bzw. ggf. falsifizieren und daraus abgeleitet weiterführende Untersuchungen planen, umsetzen und evaluieren.","können ihre Ergebnisse wissenschaftlich kritisch diskutieren und in Bezug zum Stand der Technik und Wissenschaft setzen.","können ihre Ergebnisse in schlüssiger Form schriftlich (in ihrer Master-Thesis) und als Präsentation (für die Verteidigung der Arbeit) darlegen."],
+  u:["können ihre Sozialkompetenz durch die intensive Kommunikation mit ihren Betreuer/innen und je nach Themenstellung eingebundenen weiteren fachlich Beteiligten, z. B. Firmen, Büros und Behörden, verbessern.","sind in der Lage, ihre Kompetenzen im Präsentieren vor größerem Publikum und in der wissenschaftlichen Diskussion zu steigern. Hierzu zählen auch sicheres Auftreten und Kritikfähigkeit."],
+  m:["können die Anwendung der jeweils angemessenen Arbeitsmethoden beherrschen, die sich an der konkreten Aufgabenstellung ausrichten. Aufgrund des Umfangs und der Komplexität der Arbeit sind sie in der Lage, ihre Fähigkeiten im Bereich der Geotechnik zielorientiert anzuwenden.","sind fähig, die Ergebnisse ihrer Master-Thesis in Berichts-, Publikations- und Präsentationsform zielgruppenorientiert darzustellen."],
+  i:["Themen und Aufgabenstellungen aus der Geotechnik und dem Tunnelbau."],
+  l:["Abhängig vom Thema und der Aufgabenstellung der Master-Thesis","Richtlinie zur Anfertigung wissenschaftlicher Arbeiten, Fakultät B HFT Stuttgart, 2015"]}
+ ]}
+];
+
+/* ---------- Hilfsfunktionen ---------- */
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const lk=s=>esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+const li=x=>typeof x==="string"?`<li>${lk(x)}</li>`:`<li><strong>${esc(x.t)}</strong><ul>${x.i.map(li).join("")}</ul></li>`;
+const ul=a=>`<ul>${a.map(li).join("")}</ul>`;
+const br=v=>Array.isArray(v)?v.map(esc).join("<br>"):esc(v);
+const ANG={so:["Sommersemester","SoSe","so"],wi:["Wintersemester","WiSe","wi"],both:["Winter- und Sommersemester","WiSe + SoSe","both"]};
+const chip=a=>`<span class="chip ${ANG[a][2]}">${ANG[a][0]}</span>`;
+const blk=(t,a)=>a&&a.length?`<h4>${t}</h4>${ul(a)}`:"";
+
+/* ---------- Kopf, Studienverlauf, Tabelle ---------- */
+const totCP=M.reduce((s,m)=>s+m.cp,0), totSWS=M.reduce((s,m)=>s+m.sws,0);
+document.getElementById("hero-sum").innerHTML=`<b>${M.length} Module</b> mit zusammen <b>${totCP} CP</b>`;
+
+document.getElementById("board").innerHTML=[1,2,3].map(s=>{
+  const ms=M.filter(m=>m.vz===s);
+  return `<div class="sem"><header><h3>Semester ${s}</h3><span class="sum">${ms.reduce((a,m)=>a+m.cp,0)} CP</span></header><ul>${ms.map(m=>`<li><a href="#m-${m.id}"><span class="nm">${esc(m.n)}</span><span class="cp">${m.cp} CP</span><span>${chip(m.ang)}</span></a></li>`).join("")}</ul></div>`;
+}).join("");
+
+document.getElementById("tbl").innerHTML=
+ `<thead><tr><th>Modul</th><th class="n">CP</th><th class="n">SWS</th><th>Angebot</th><th>Semester VZ / TZ</th><th>Prüfungsleistung</th></tr></thead><tbody>`+
+ M.map(m=>`<tr><td><a href="#m-${m.id}">${esc(m.n)}</a></td><td class="n">${m.cp}</td><td class="n">${m.sws}</td><td>${ANG[m.ang][1]}</td><td>${m.vz} / ${m.tz}</td><td>${esc(m.kurz)}</td></tr>`).join("")+
+ `</tbody><tfoot><tr><td>Summe</td><td class="n">${totCP}</td><td class="n">${totSWS}</td><td colspan="3"></td></tr></tfoot>`;
+
+document.getElementById("nav").innerHTML=M.map(m=>`<li data-id="${m.id}"><a href="#m-${m.id}"><span>${esc(m.n)}</span><span class="cp">${m.cp}</span></a></li>`).join("");
+
+/* ---------- Modulblätter ---------- */
+function lvHtml(c){
+  const left=`<div><p class="lead">Die Studierenden …</p>${blk("Fachkompetenz",c.f)}${blk("Überfachliche Kompetenz (Sozial- und Selbstkompetenz)",c.u)}${blk("Besondere Methodenkompetenz",c.m)}</div>`;
+  const right=`<div>${blk("Lehrinhalte",c.i)}<h4>Literatur</h4>${c.l&&c.l.length?ul(c.l)+(c.ln?`<p class="litnote">${esc(c.ln)}</p>`:""):"<p>Keine Angabe im Modulblatt.</p>"}</div>`;
+  return `<details class="lv"><summary><div><h5>${esc(c.n)}</h5><div class="lv-meta">${esc(c.form)} · Dozent/in: ${esc(c.doz)}</div></div><div class="lv-r"><span class="cps">${c.cp} CP · ${c.sws} SWS · Sem. ${esc(c.sem)}</span><span class="chev" aria-hidden="true"></span></div></summary><div class="lv-body">${left}${right}</div></details>`;
+}
+function modHtml(m){
+  const rows=[["Modultyp",m.typ],["Dauer",m.dauer],["Angebot (Beginn)",ANG[m.ang][0]],["Voraussetzungen für die Teilnahme",m.vor],["Verwendbarkeit in anderen Studiengängen",m.verw],["Prüfungsvorleistung",m.vl],["Prüfungsleistung",m.pl],["Zusammensetzung der Endnote",m.end]];
+  const sonst=Array.isArray(m.sonst)?m.sonst.map(p=>`<p>${esc(p)}</p>`).join(""):esc(m.sonst);
+  const pct=m.wl?Math.round(m.pr/m.wl*100):0;
+  return `<article class="module" id="m-${m.id}">
+  <header class="mh">
+    <h3>${esc(m.n)}</h3>
+    <div class="chips"><span class="chip plain">${m.typ}</span>${chip(m.ang)}<span class="chip plain">Semester ${m.vz} (VZ) · ${m.tz} (TZ)</span></div>
+    <p class="resp">Verantwortlich: <b>${esc(m.v)}</b></p>
+    <dl class="facts">
+      <div><dt>Credits</dt><dd>${m.cp} <small>CP</small></dd></div>
+      <div><dt>Wochenstunden</dt><dd>${m.sws} <small>SWS</small></dd></div>
+      <div><dt>Workload</dt><dd>${m.wl} <small>h</small></dd></div>
+      <div><dt>Präsenz</dt><dd>${m.pr} <small>h</small></dd></div>
+      <div><dt>Selbststudium</dt><dd>${m.ss} <small>h</small></dd></div>
+    </dl>
+    <div class="split" role="img" aria-label="Präsenz ${m.pr} Stunden, Selbststudium ${m.ss} Stunden"><i style="width:${pct}%"></i></div>
+    <p class="splitlbl">Präsenz ${m.pr} h (${pct} %) · Selbststudium ${m.ss} h (${100-pct} %)</p>
+  </header>
+  <div class="mb">
+    <h4>Modulziele</h4><p class="lead" style="margin-top:0">Die Studierenden …</p>${ul(m.ziele)}
+    <h4>Prüfung und Organisation</h4>
+    <dl class="rows">${rows.map(r=>`<dt>${r[0]}</dt><dd>${br(r[1])}</dd>`).join("")}<dt>Sonstige Informationen</dt><dd>${sonst}</dd><dt>Letzte Aktualisierung</dt><dd>${m.upd}</dd></dl>
+    <h4>Lehrveranstaltungen (${m.lv.length})</h4>
+    ${m.lv.map(lvHtml).join("")}
+  </div>
+</article>`;
+}
+const mods=document.getElementById("mods");
+mods.innerHTML=M.map(modHtml).join("");
+const els=[...mods.querySelectorAll(".module")];
+els.forEach(e=>{e.dataset.s=e.textContent.toLowerCase().replace(/\s+/g," ");});
+const navLis=[...document.querySelectorAll("#nav li")];
+
+/* ---------- Suche und Aufklappen ---------- */
+let expanded=false;
+const q=document.getElementById("q"), cnt=document.getElementById("count"), emp=document.getElementById("empty"), tog=document.getElementById("toggle");
+function setDetails(open){mods.querySelectorAll("details.lv").forEach(d=>{if(!d.closest(".module").hidden)d.open=open;});}
+function apply(){
+  const v=q.value.trim().toLowerCase().replace(/\s+/g," ");
+  let n=0;
+  els.forEach((e,i)=>{
+    const ok=!v||e.dataset.s.includes(v);
+    e.hidden=!ok; navLis[i].hidden=!ok; if(ok)n++;
+  });
+  cnt.textContent=`${n} von ${M.length} Modulen`;
+  emp.hidden=n>0;
+  setDetails(v?true:expanded);
+}
+q.addEventListener("input",apply);
+tog.addEventListener("click",()=>{
+  expanded=!expanded;
+  tog.textContent=expanded?"Alle Lehrveranstaltungen zuklappen":"Alle Lehrveranstaltungen aufklappen";
+  setDetails(expanded||!!q.value.trim());
+});
+apply();
+
+/* ---------- Navigation: aktives Modul markieren ---------- */
+try{
+  const links=[...document.querySelectorAll("#nav a")];
+  const io=new IntersectionObserver(es=>{
+    es.forEach(en=>{
+      if(en.isIntersecting){
+        links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id));
+      }
+    });
+  },{rootMargin:"-15% 0px -75% 0px"});
+  els.forEach(e=>io.observe(e));
+}catch(e){}
+
+/* Sprung zu einem Modul per Link öffnet es sichtbar */
+window.addEventListener("hashchange",()=>{
+  const t=document.querySelector(location.hash.startsWith("#m-")?location.hash:"#none");
+  if(t&&t.hidden){q.value="";apply();t.scrollIntoView();}
+});
+</script>
+
+</body></html>
